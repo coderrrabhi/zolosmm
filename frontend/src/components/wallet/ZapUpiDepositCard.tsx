@@ -63,7 +63,7 @@ export default function ZapUpiDepositCard() {
         label={`Pay ₹${Number(amount || 0).toLocaleString('en-IN')}`}
         loadingLabel="Redirecting…"
       />
-      <p className="mt-3 text-[11px] text-center text-slate-500">Auto-credit after payment · no refresh</p>
+      <p className="mt-3 text-[11px] text-center text-muted-foreground">Auto-credit after payment · no refresh</p>
     </SimpleCard>
   );
 }
@@ -78,7 +78,7 @@ export function SimpleCard({
 }) {
   return (
     <div
-      className="relative rounded-2xl bg-white overflow-hidden"
+      className="relative rounded-2xl bg-card border border-border overflow-hidden"
       style={{ border: '1px solid #EEF0F4', boxShadow: '0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.08)' }}
     >
       {/* thin accent bar on the left */}
@@ -94,10 +94,10 @@ export function SimpleCard({
               {icon}
             </div>
             <div className="min-w-0">
-              <h2 className="text-[15px] font-semibold text-slate-900 leading-tight tracking-tight truncate">
+              <h2 className="text-[15px] font-semibold text-foreground leading-tight tracking-tight truncate">
                 {title}
               </h2>
-              <p className="text-[11.5px] text-slate-500 mt-0.5 truncate">{subtitle}</p>
+              <p className="text-[11.5px] text-muted-foreground mt-0.5 truncate">{subtitle}</p>
             </div>
           </div>
           <span
@@ -158,9 +158,9 @@ export function ChipRow({
             onClick={() => onPick(String(v))}
             className="flex-1 min-w-[52px] py-2 rounded-lg text-[12px] font-semibold transition-all active:scale-95"
             style={{
-              background: active ? accent : 'white',
-              color: active ? 'white' : '#475569',
-              border: `1px solid ${active ? accent : '#EEF0F4'}`,
+              background: active ? accent : '#1A1A24',
+              color: active ? '#0A0A0F' : '#A1A1AA',
+              border: `1px solid ${active ? accent : 'rgba(255,255,255,.12)'}`,
             }}
           >
             ₹{v >= 1000 ? `${v / 1000}k` : v}

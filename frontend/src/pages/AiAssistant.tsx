@@ -103,7 +103,7 @@ export default function AiAssistant() {
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-xl font-bold tracking-tight" style={{ color: "#0F172A" }}>
+              <h1 className="text-xl font-bold tracking-tight" style={{ color: "#F4F4F5" }}>
                 AI Growth Assistant
               </h1>
               <p className="text-xs" style={{ color: "#94A3B8" }}>
@@ -114,7 +114,7 @@ export default function AiAssistant() {
           {messages.length > 1 && (
             <button
               onClick={reset}
-              className="flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors"
+              className="flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg border border-border text-muted-foreground hover:bg-secondary transition-colors"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">New chat</span>
@@ -125,7 +125,7 @@ export default function AiAssistant() {
         {/* Messages */}
         <div
           ref={scrollRef}
-          className="flex-1 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 sm:p-5 space-y-4 scrollbar-thin"
+          className="flex-1 overflow-y-auto rounded-2xl border border-border bg-card p-3 sm:p-5 space-y-4 scrollbar-thin"
         >
           {messages.map((m, i) => (
             <MessageBubble key={i} role={m.role} content={m.content} />
@@ -138,10 +138,10 @@ export default function AiAssistant() {
               >
                 <Sparkles className="w-4 h-4" />
               </div>
-              <div className="bg-slate-100 rounded-2xl px-4 py-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-slate-400 animate-bounce" style={{ animationDelay: "0ms" }} />
-                <span className="w-2 h-2 rounded-full bg-slate-400 animate-bounce" style={{ animationDelay: "150ms" }} />
-                <span className="w-2 h-2 rounded-full bg-slate-400 animate-bounce" style={{ animationDelay: "300ms" }} />
+              <div className="bg-secondary rounded-2xl px-4 py-3 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-slate-500 animate-bounce" style={{ animationDelay: "0ms" }} />
+                <span className="w-2 h-2 rounded-full bg-slate-500 animate-bounce" style={{ animationDelay: "150ms" }} />
+                <span className="w-2 h-2 rounded-full bg-slate-500 animate-bounce" style={{ animationDelay: "300ms" }} />
               </div>
             </div>
           )}
@@ -155,10 +155,10 @@ export default function AiAssistant() {
                 key={i}
                 onClick={() => send(s.text)}
                 disabled={loading}
-                className="text-left flex items-start gap-2 p-3 rounded-xl border border-slate-200 bg-white hover:border-emerald-300 hover:bg-emerald-50/40 transition-all disabled:opacity-50"
+                className="text-left flex items-start gap-2 p-3 rounded-xl border border-border bg-card hover:border-primary/50 hover:bg-primary/5 transition-all disabled:opacity-50"
               >
                 <s.icon className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#F5364B" }} />
-                <span className="text-xs text-slate-700 line-clamp-2">{s.text}</span>
+                <span className="text-xs text-foreground/85 line-clamp-2">{s.text}</span>
               </button>
             ))}
           </div>
@@ -166,7 +166,7 @@ export default function AiAssistant() {
 
         {/* Composer */}
         <div className="mt-3 shrink-0">
-          <div className="relative rounded-2xl border border-slate-200 bg-white focus-within:border-emerald-300 focus-within:ring-4 focus-within:ring-emerald-100 transition-all">
+          <div className="relative rounded-2xl border border-border bg-card focus-within:border-primary/60 focus-within:ring-4 focus-within:ring-primary/15 transition-all">
             <textarea
               ref={inputRef}
               value={input}
@@ -181,7 +181,7 @@ export default function AiAssistant() {
               rows={2}
               maxLength={2000}
               disabled={loading}
-              className="w-full resize-none bg-transparent px-4 py-3 pr-14 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none rounded-2xl"
+              className="w-full resize-none bg-transparent px-4 py-3 pr-14 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none rounded-2xl"
             />
             <button
               onClick={() => send()}
@@ -212,21 +212,21 @@ function MessageBubble({ role, content }: { role: "user" | "assistant"; content:
         className={cn(
           "w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-white text-xs font-bold"
         )}
-        style={{ background: isUser ? "#0F172A" : GRADIENT }}
+        style={{ background: isUser ? "#26262F" : GRADIENT }}
       >
         {isUser ? "U" : <Sparkles className="w-4 h-4" />}
       </div>
       <div
         className={cn(
           "max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed",
-          isUser ? "text-white" : "bg-slate-50 text-slate-800 border border-slate-100"
+          isUser ? "text-white" : "bg-secondary text-foreground border border-border"
         )}
-        style={isUser ? { background: "#0F172A" } : undefined}
+        style={isUser ? { background: "#26262F" } : undefined}
       >
         {isUser ? (
           <p className="whitespace-pre-wrap">{content}</p>
         ) : (
-          <div className="prose prose-sm max-w-none prose-p:my-1.5 prose-ul:my-1.5 prose-li:my-0.5 prose-strong:text-slate-900">
+          <div className="prose prose-sm max-w-none prose-p:my-1.5 prose-ul:my-1.5 prose-li:my-0.5 prose-strong:text-foreground prose-p:text-foreground/85 prose-li:text-foreground/85">
             <ReactMarkdown>{content}</ReactMarkdown>
           </div>
         )}

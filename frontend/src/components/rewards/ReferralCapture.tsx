@@ -12,7 +12,7 @@ export function ReferralCapture() {
 export function RegisterRedirect() {
   const { search } = useLocation();
   captureReferralFromUrl(search);
-  return <Navigate to="/auth?mode=signup" replace />;
+  return <Navigate to="/?mode=signup#auth" replace />;
 }
 /** Server validates and permanently locks the referrer; frontend only forwards the code. */
 export async function claimPendingReferral() {

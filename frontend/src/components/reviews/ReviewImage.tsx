@@ -11,5 +11,5 @@ export function useSignedUrls(paths: string[]) {
   });
 }
 export function Stars({ n, size = 14 }: { n: number; size?: number }) {
-  return <span className="text-amber-500" style={{ fontSize: size }} aria-label={`${n} out of 5 stars`}>{'★'.repeat(n)}<span className="text-slate-300">{'★'.repeat(5 - n)}</span></span>;
+  return <span className="text-amber-500" style={{ fontSize: size }} aria-label={`${n} out of 5 stars`}>{'★'.repeat(n)}<span className="text-slate-400">{'★'.repeat(5 - n)}</span></span>;
 }

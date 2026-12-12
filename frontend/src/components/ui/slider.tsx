@@ -29,7 +29,7 @@ const Slider = React.forwardRef<
     >
       <SliderPrimitive.Range 
         className={cn(
-          "absolute h-full bg-gradient-to-r from-foreground/80 to-foreground transition-all duration-150",
+          "absolute h-full bg-gradient-to-r from-primary/70 to-primary transition-all duration-150",
           rangeClassName
         )} 
       />

@@ -40,7 +40,7 @@ const QuickButton = memo(function QuickButton({
         "px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl font-bold text-sm transition-colors",
         "border-2 will-change-transform",
         isSelected
-          ? "bg-foreground text-background border-foreground"
+          ? "bg-primary text-primary-foreground border-primary"
           : "bg-secondary text-foreground border-border hover:border-foreground/50 hover:bg-muted",
         disabled && "opacity-40 cursor-not-allowed hover:border-border hover:bg-secondary"
       )}

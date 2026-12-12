@@ -59,7 +59,7 @@ export default function Dashboard() {
 
   const typeIcon: Record<string, any> = { views: Eye, likes: Heart, comments: MessageCircle };
 
-  const cardStyle = { background: 'white', border: '1px solid rgba(0,0,0,.06)', boxShadow: '0 2px 12px rgba(0,0,0,.03)' };
+  const cardStyle = { background: '#15151D', border: '1px solid rgba(255,255,255,.08)', boxShadow: '0 10px 30px -12px rgba(0,0,0,.55)' };
 
   return (
     <DashboardLayout>
@@ -68,21 +68,21 @@ export default function Dashboard() {
         {/* Header */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-[12px] font-medium mb-0.5" style={{ color: '#6B7280' }}>
+            <p className="text-[12px] font-medium mb-0.5" style={{ color: '#9CA3AF' }}>
               Good {new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 18 ? 'afternoon' : 'evening'},
             </p>
             <h1 className="text-2xl font-extrabold tracking-tight" style={{ color: 'hsl(var(--member-ink))', fontFamily: "'Outfit', system-ui, sans-serif" }}>
               Your Account Dashboard
             </h1>
-            <p className="text-[13px] mt-1" style={{ color: '#4B5563' }}>
+            <p className="text-[13px] mt-1" style={{ color: '#A1A1AA' }}>
               Welcome back, {profile?.full_name || 'User'}
             </p>
           </div>
           <div className="flex gap-2">
-            <button onClick={() => navigate('/engagement-order')} className="h-10 px-4 rounded-lg text-[12px] font-semibold flex items-center gap-1.5" style={{ border: '1px solid rgba(0,0,0,.08)', color: '#4B5563' }}>
+            <button onClick={() => navigate('/engagement-order')} className="h-10 px-4 rounded-lg text-[12px] font-semibold flex items-center gap-1.5" style={{ border: '1px solid rgba(255,255,255,.14)', background: '#15151D', color: '#E4E4E7' }}>
               <Sparkles className="w-3.5 h-3.5" style={{ color: 'hsl(var(--primary))' }} /> Engagement
             </button>
-            <button onClick={() => navigate('/order')} className="h-10 px-4 rounded-lg text-[12px] font-semibold text-white flex items-center gap-1.5" style={{ background: 'hsl(var(--member-ink))' }}>
+            <button onClick={() => navigate('/order')} className="h-10 px-4 rounded-lg text-[12px] font-semibold flex items-center gap-1.5" style={{ background: 'hsl(var(--primary))', color: '#0A0A0F' }}>
               <Zap className="w-3.5 h-3.5" /> New Order
             </button>
           </div>
@@ -100,9 +100,9 @@ export default function Dashboard() {
               <div className="w-9 h-9 rounded-lg flex items-center justify-center mb-3" style={{ background: 'hsl(var(--primary) / 0.08)', color: s.accent }}>
                 <s.icon className="w-4 h-4" />
               </div>
-              <p className="text-[10px] font-semibold uppercase tracking-wider mb-1" style={{ color: '#6B7280' }}>{s.label}</p>
+              <p className="text-[10px] font-semibold uppercase tracking-wider mb-1" style={{ color: '#9CA3AF' }}>{s.label}</p>
               <p className="text-2xl font-extrabold tracking-tight" style={{ color: 'hsl(var(--member-ink))' }}>{s.value}</p>
-              <p className="text-[11px] mt-1" style={{ color: '#6B7280' }}>{s.sub}</p>
+              <p className="text-[11px] mt-1" style={{ color: '#9CA3AF' }}>{s.sub}</p>
             </div>
           ))}
         </div>
@@ -111,7 +111,7 @@ export default function Dashboard() {
         {/* Orders */}
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
           <div className="lg:col-span-3 rounded-xl overflow-hidden" style={cardStyle}>
-            <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: '1px solid rgba(0,0,0,.06)' }}>
+            <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: '1px solid rgba(255,255,255,.07)' }}>
               <div className="flex items-center gap-2">
                 <BarChart3 className="w-4 h-4" style={{ color: 'hsl(var(--primary))' }} />
                 <h2 className="text-[14px] font-bold" style={{ color: 'hsl(var(--member-ink))' }}>Engagement Orders</h2>
@@ -123,35 +123,35 @@ export default function Dashboard() {
             <div>
               {engagementOrders && engagementOrders.length > 0 ? engagementOrders.slice(0, 4).map((order: any) => (
                 <Link key={order.id} to={`/engagement-orders/${order.order_number}`}
-                  className="flex items-center justify-between px-5 py-3.5 transition-colors hover:bg-[#f5f5f3]"
-                  style={{ borderBottom: '1px solid rgba(0,0,0,.04)' }}>
+                  className="flex items-center justify-between px-5 py-3.5 transition-colors hover:bg-[#1A1A24]"
+                  style={{ borderBottom: '1px solid rgba(255,255,255,.05)' }}>
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-mono" style={{ background: '#f5f5f3', color: '#6B7280' }}>#{order.order_number}</div>
+                    <div className="w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-mono" style={{ background: '#1A1A24', color: '#9CA3AF' }}>#{order.order_number}</div>
                     <div className="min-w-0">
                       <p className="text-[13px] font-medium truncate max-w-[200px]" style={{ color: 'hsl(var(--member-ink))' }}>{order.link?.replace('https://', '').slice(0, 35)}...</p>
                       <div className="flex items-center gap-2 mt-0.5">
                         {order.items?.slice(0, 3).map((item: any, idx: number) => {
                           const Icon = typeIcon[item.engagement_type] || Eye;
-                          return <span key={idx} className="text-[11px] flex items-center gap-0.5" style={{ color: '#6B7280' }}><Icon className="w-3 h-3" />{item.quantity?.toLocaleString()}</span>;
+                          return <span key={idx} className="text-[11px] flex items-center gap-0.5" style={{ color: '#9CA3AF' }}><Icon className="w-3 h-3" />{item.quantity?.toLocaleString()}</span>;
                         })}
                       </div>
                     </div>
                   </div>
-                  <span className="text-[10px] font-semibold px-2 py-1 rounded-md" style={{ background: (statusColor[order.status] || '#6B7280') + '14', color: statusColor[order.status] || '#6B7280' }}>{order.status}</span>
+                  <span className="text-[10px] font-semibold px-2 py-1 rounded-md" style={{ background: (statusColor[order.status] || '#9CA3AF') + '14', color: statusColor[order.status] || '#9CA3AF' }}>{order.status}</span>
                 </Link>
               )) : (
                 <div className="px-5 py-12 text-center">
-                  <p className="text-[13px] mb-3" style={{ color: '#6B7280' }}>No engagement orders yet</p>
-                  <button onClick={() => navigate('/engagement-order')} className="text-[12px] font-semibold px-4 py-2 rounded-lg text-white" style={{ background: 'hsl(var(--member-ink))' }}>Create First Order</button>
+                  <p className="text-[13px] mb-3" style={{ color: '#9CA3AF' }}>No engagement orders yet</p>
+                  <button onClick={() => navigate('/engagement-order')} className="text-[12px] font-semibold px-4 py-2 rounded-lg" style={{ background: 'hsl(var(--primary))', color: '#0A0A0F' }}>Create First Order</button>
                 </div>
               )}
             </div>
           </div>
 
           <div className="lg:col-span-2 rounded-xl overflow-hidden" style={cardStyle}>
-            <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: '1px solid rgba(0,0,0,.06)' }}>
+            <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: '1px solid rgba(255,255,255,.07)' }}>
               <div className="flex items-center gap-2">
-                <Package className="w-4 h-4" style={{ color: '#6B7280' }} />
+                <Package className="w-4 h-4" style={{ color: '#9CA3AF' }} />
                 <h2 className="text-[14px] font-bold" style={{ color: 'hsl(var(--member-ink))' }}>Single Orders</h2>
               </div>
               <Link to="/orders" className="text-[11px] font-medium flex items-center gap-0.5" style={{ color: 'hsl(var(--primary))' }}>
@@ -160,17 +160,17 @@ export default function Dashboard() {
             </div>
             <div>
               {recentOrders && recentOrders.length > 0 ? recentOrders.slice(0, 4).map((order: any) => (
-                <div key={order.id} className="flex items-center justify-between px-5 py-3.5" style={{ borderBottom: '1px solid rgba(0,0,0,.04)' }}>
+                <div key={order.id} className="flex items-center justify-between px-5 py-3.5" style={{ borderBottom: '1px solid rgba(255,255,255,.05)' }}>
                   <div className="min-w-0">
                     <p className="text-[13px] font-medium truncate max-w-[150px]" style={{ color: 'hsl(var(--member-ink))' }}>{order.service?.name || 'Service'}</p>
-                    <p className="text-[11px] mt-0.5" style={{ color: '#6B7280' }}>{order.quantity?.toLocaleString()} • {formatPrice(Number(order.price))}</p>
+                    <p className="text-[11px] mt-0.5" style={{ color: '#9CA3AF' }}>{order.quantity?.toLocaleString()} • {formatPrice(Number(order.price))}</p>
                   </div>
-                  <span className="text-[10px] font-semibold px-2 py-1 rounded-md" style={{ background: (statusColor[order.status] || '#6B7280') + '14', color: statusColor[order.status] || '#6B7280' }}>{order.status}</span>
+                  <span className="text-[10px] font-semibold px-2 py-1 rounded-md" style={{ background: (statusColor[order.status] || '#9CA3AF') + '14', color: statusColor[order.status] || '#9CA3AF' }}>{order.status}</span>
                 </div>
               )) : (
                 <div className="px-5 py-12 text-center">
-                  <p className="text-[13px] mb-3" style={{ color: '#6B7280' }}>No orders yet</p>
-                  <button onClick={() => navigate('/order')} className="text-[12px] font-semibold px-4 py-2 rounded-lg text-white" style={{ background: 'hsl(var(--member-ink))' }}>Place Order</button>
+                  <p className="text-[13px] mb-3" style={{ color: '#9CA3AF' }}>No orders yet</p>
+                  <button onClick={() => navigate('/order')} className="text-[12px] font-semibold px-4 py-2 rounded-lg" style={{ background: 'hsl(var(--primary))', color: '#0A0A0F' }}>Place Order</button>
                 </div>
               )}
             </div>
@@ -189,7 +189,7 @@ export default function Dashboard() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-[13px] font-semibold" style={{ color: 'hsl(var(--member-ink))' }}>{a.label}</p>
-                <p className="text-[11px]" style={{ color: '#6B7280' }}>{a.desc}</p>
+                <p className="text-[11px]" style={{ color: '#9CA3AF' }}>{a.desc}</p>
               </div>
               <ArrowUpRight className="w-4 h-4 shrink-0" style={{ color: '#9CA3AF' }} />
             </Link>

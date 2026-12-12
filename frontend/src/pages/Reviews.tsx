@@ -79,7 +79,7 @@ export default function Reviews() {
         <Card><CardHeader className="pb-2"><CardTitle className="text-base">Submit Review</CardTitle></CardHeader>
           <CardContent className="space-y-3">
             <div className="flex gap-1" role="radiogroup" aria-label="Rating">{[1, 2, 3, 4, 5].map((n) => (
-              <button key={n} type="button" aria-label={`${n} stars`} onClick={() => setRating(n)}><Star className={`h-7 w-7 ${n <= rating ? 'fill-amber-400 text-amber-400' : 'text-slate-300'}`} /></button>))}</div>
+              <button key={n} type="button" aria-label={`${n} stars`} onClick={() => setRating(n)}><Star className={`h-7 w-7 ${n <= rating ? 'fill-amber-400 text-amber-400' : 'text-slate-400'}`} /></button>))}</div>
             <Input placeholder="Review title" maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} />
             <Textarea placeholder="Tell others about your results…" maxLength={2000} rows={5} value={body} onChange={(e) => setBody(e.target.value)} />
             <div className="flex flex-wrap gap-2">

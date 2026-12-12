@@ -116,8 +116,8 @@ export function EditRunDialog({
                 {hasQuantityChanged && (
                   <Badge variant="secondary" className={`text-xs ${
                     parsedQuantity > run.quantity 
-                      ? 'bg-green-100 text-green-700' 
-                      : 'bg-red-100 text-red-700'
+                      ? 'bg-green-500/15 text-green-400' 
+                      : 'bg-red-500/15 text-red-400'
                   }`}>
                     {parsedQuantity > run.quantity ? '+' : ''}{quantityDifference}
                   </Badge>
@@ -129,12 +129,12 @@ export function EditRunDialog({
             {quantityDifference > 0 && (
               <div className={`p-3 rounded-lg border ${
                 hasInsufficientBalance 
-                  ? 'bg-red-50 dark:bg-red-950/30 border-red-300' 
-                  : 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300'
+                  ? 'bg-red-500/10 dark:bg-red-950/30 border-red-500/30' 
+                  : 'bg-emerald-500/10 dark:bg-emerald-950/30 border-emerald-500/30'
               }`}>
                 <div className="flex items-center gap-2 mb-2">
                   <Wallet className={`h-4 w-4 ${hasInsufficientBalance ? 'text-red-600' : 'text-emerald-600'}`} />
-                  <span className={`text-sm font-medium ${hasInsufficientBalance ? 'text-red-700' : 'text-emerald-700'}`}>
+                  <span className={`text-sm font-medium ${hasInsufficientBalance ? 'text-red-400' : 'text-emerald-400'}`}>
                     Extra Charge
                   </span>
                 </div>
@@ -154,7 +154,7 @@ export function EditRunDialog({
                 </div>
                 
                 {hasInsufficientBalance && (
-                  <div className="mt-2 pt-2 border-t border-red-200 flex items-center gap-2 text-red-600">
+                  <div className="mt-2 pt-2 border-t border-red-500/20 flex items-center gap-2 text-red-600">
                     <AlertTriangle className="h-4 w-4" />
                     <span className="text-xs font-medium">Insufficient balance! Please add funds to your wallet.</span>
                   </div>
@@ -175,7 +175,7 @@ export function EditRunDialog({
                 <span>Original:</span>
                 <span className="font-medium">{format(new Date(run.scheduledAt), 'MMM d, HH:mm')}</span>
                 {hasTimeChanged && (
-                  <Badge variant="secondary" className="text-xs bg-emerald-100 text-emerald-700">
+                  <Badge variant="secondary" className="text-xs bg-emerald-500/15 text-emerald-400">
                     ⏰ Changed
                   </Badge>
                 )}
@@ -184,8 +184,8 @@ export function EditRunDialog({
 
             {/* Warning */}
             {hasChanges && !hasInsufficientBalance && (
-              <div className="p-3 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 rounded-lg text-sm">
-                <p className="text-emerald-700">
+              <div className="p-3 bg-emerald-500/10 dark:bg-emerald-950/30 border border-emerald-500/20 rounded-lg text-sm">
+                <p className="text-emerald-400">
                   ⚠️ Variance will be reset to 0 when manually editing
                 </p>
               </div>

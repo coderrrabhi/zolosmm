@@ -322,7 +322,7 @@ export default function Wallet() {
       case 'deposit': return 'rgba(16,185,129,.1)';
       case 'order': return 'rgba(239,68,68,.1)';
       case 'refund': return 'rgba(22, 163, 74,.1)';
-      default: return 'rgba(0,0,0,.04)';
+      default: return 'rgba(255,255,255,.06)';
     }
   };
 
@@ -535,7 +535,7 @@ export default function Wallet() {
                   className={cn(
                     'h-7 px-3 text-[11px] font-semibold rounded-md capitalize transition-colors',
                     filter === f
-                      ? 'bg-foreground text-background'
+                      ? 'bg-primary text-primary-foreground'
                       : 'bg-secondary text-foreground hover:bg-muted'
                   )}
                 >

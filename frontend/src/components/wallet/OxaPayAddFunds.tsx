@@ -59,7 +59,7 @@ export default function OxaPayAddFunds() {
         label={`Pay ₹${Number(amount || 0).toLocaleString('en-IN')} in Crypto`}
         loadingLabel="Opening OxaPay…"
       />
-      <p className="mt-3 text-[11px] text-center text-slate-500">Rate ₹90 = $1 · webhook auto-credit</p>
+      <p className="mt-3 text-[11px] text-center text-muted-foreground">Rate ₹90 = $1 · webhook auto-credit</p>
     </SimpleCard>
   );
 }

@@ -469,7 +469,7 @@ export default function AdminProviderAccounts() {
                           <TableCell>
                             <div className="flex flex-col gap-1">
                               {account.last_verified_status === 'valid' ? (
-                                <Badge className="w-fit bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/30 hover:bg-green-500/20">
+                                <Badge className="w-fit bg-green-500/15 text-green-400 dark:text-green-400 border border-green-500/30 hover:bg-green-500/20">
                                   ✓ Valid{account.last_verified_balance != null ? ` · ${account.last_verified_balance}${account.last_verified_currency ? ' ' + account.last_verified_currency : ''}` : ''}
                                 </Badge>
                               ) : account.last_verified_status === 'invalid' ? (

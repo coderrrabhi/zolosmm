@@ -35,7 +35,7 @@ export default function Referrals() {
       <div className="p-4 md:p-6 space-y-5 max-w-5xl mx-auto">
         <div><h1 className="text-2xl font-extrabold">My Referrals</h1>
           <p className="text-sm text-muted-foreground">Earn {Number(data?.commission_percent ?? 5)}% of every successful deposit made by people you refer — paid straight to your wallet.</p></div>
-        {data && !data.enabled && <p className="rounded-lg bg-amber-50 border border-amber-200 p-3 text-sm text-amber-800">Referral program is paused right now.</p>}
+        {data && !data.enabled && <p className="rounded-lg bg-amber-500/10 border border-amber-500/30 p-3 text-sm text-amber-300">Referral program is paused right now.</p>}
         <Card><CardHeader className="pb-2"><CardTitle className="text-base">My Referral Link</CardTitle></CardHeader>
           <CardContent className="flex flex-col sm:flex-row gap-2">
             <Input readOnly value={isLoading ? 'Loading…' : link} className="font-mono text-xs" />

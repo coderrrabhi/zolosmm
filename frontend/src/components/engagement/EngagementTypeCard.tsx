@@ -465,7 +465,7 @@ export function EngagementTypeCard({
                           className={cn(
                             "h-6 text-[10px] px-2 font-medium",
                             isSelected
-                              ? "bg-foreground text-background"
+                              ? "bg-primary text-primary-foreground"
                               : "bg-secondary text-foreground border border-border hover:bg-muted"
                           )}
                           onClick={() => handleTimeLimitChange(preset.value)}
@@ -550,7 +550,7 @@ export function EngagementTypeCard({
                           className={cn(
                             "h-7 min-w-[42px] px-2.5 text-[11px] font-medium rounded-md",
                             isSelected
-                              ? "bg-foreground text-background border-foreground"
+                              ? "bg-primary text-primary-foreground border-primary"
                               : "bg-secondary text-foreground border border-border hover:bg-muted",
                             disabled && "opacity-40 cursor-not-allowed"
                           )}
@@ -833,7 +833,7 @@ export function EngagementTypeCard({
                                         +{(customRunQuantities[idx] ?? run.quantity).toLocaleString()}
                                       </span>
                                       {peakHoursEnabled && run.peakMultiplier > 1.1 && (
-                                      <Badge className="text-[8px] sm:text-[9px] px-1 sm:px-1.5 py-0 bg-foreground text-background hidden sm:flex">
+                                      <Badge className="text-[8px] sm:text-[9px] px-1 sm:px-1.5 py-0 bg-primary text-primary-foreground hidden sm:flex">
                                         <Flame className="h-2 w-2 sm:h-2.5 sm:w-2.5 mr-0.5" />
                                         Peak
                                       </Badge>

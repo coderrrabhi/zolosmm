@@ -1046,7 +1046,7 @@ export default function EngagementOrder() {
   // Redirect happens via useEffect in DashboardLayout if not authenticated
 
   if (!user && !authLoading) {
-    navigate('/auth');
+    navigate('/?mode=signin#auth');
     return null;
   }
 
@@ -1439,7 +1439,7 @@ export default function EngagementOrder() {
               </p>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-xs sm:text-sm bg-foreground text-background px-3 sm:px-4 py-1.5 sm:py-2 rounded-full font-bold">
+              <span className="text-xs sm:text-sm bg-primary text-primary-foreground px-3 sm:px-4 py-1.5 sm:py-2 rounded-full font-bold">
                 {bundlesLoading ? (
                   <span className="flex items-center gap-1.5"><Loader2 className="h-3 w-3 animate-spin" /> ...</span>
                 ) : (

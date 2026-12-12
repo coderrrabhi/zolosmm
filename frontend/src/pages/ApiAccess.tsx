@@ -143,7 +143,7 @@ export default function ApiAccess() {
                     ) : (
                         <div className="text-center py-10 space-y-4">
                             <div className="w-16 h-16 rounded-2xl bg-zinc-900 border border-white/[0.05] flex items-center justify-center mx-auto">
-                                <Key className="h-7 w-7 text-zinc-600" />
+                                <Key className="h-7 w-7 text-zinc-400" />
                             </div>
                             <div>
                                 <p className="text-white font-medium">Abhi tak koi API Key nahi hai</p>
@@ -308,14 +308,14 @@ function EndpointCard({
             <div className="flex border-b border-white/[0.05] bg-zinc-950">
                 <button
                     onClick={() => setTab('request')}
-                    className={`flex-1 py-2 text-[12px] font-medium transition-colors ${tab === 'request' ? 'text-white border-b-2 border-emerald-500 bg-emerald-500/5' : 'text-zinc-600 hover:text-zinc-400'
+                    className={`flex-1 py-2 text-[12px] font-medium transition-colors ${tab === 'request' ? 'text-white border-b-2 border-emerald-500 bg-emerald-500/5' : 'text-zinc-400 hover:text-zinc-400'
                         }`}
                 >
                     Request
                 </button>
                 <button
                     onClick={() => setTab('response')}
-                    className={`flex-1 py-2 text-[12px] font-medium transition-colors ${tab === 'response' ? 'text-white border-b-2 border-emerald-500 bg-emerald-500/5' : 'text-zinc-600 hover:text-zinc-400'
+                    className={`flex-1 py-2 text-[12px] font-medium transition-colors ${tab === 'response' ? 'text-white border-b-2 border-emerald-500 bg-emerald-500/5' : 'text-zinc-400 hover:text-zinc-400'
                         }`}
                 >
                     Response
@@ -330,7 +330,7 @@ function EndpointCard({
                 {tab === 'request' && (
                     <button
                         onClick={onCopyRequest}
-                        className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity text-zinc-600 hover:text-zinc-300 p-1.5 rounded-lg hover:bg-white/5"
+                        className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity text-zinc-400 hover:text-zinc-300 p-1.5 rounded-lg hover:bg-white/5"
                     >
                         <Copy className="h-3.5 w-3.5" />
                     </button>

@@ -9,19 +9,19 @@ import {
 } from "lucide-react";
 
 const ENGAGEMENT_CONFIG: Record<string, { icon: typeof Eye; color: string; bg: string; border: string; label: string; emoji: string }> = {
-  views: { icon: Eye, color: "text-emerald-500", bg: "bg-emerald-100", border: "border-emerald-500", label: "Views", emoji: "👁️" },
-  likes: { icon: Heart, color: "text-red-500", bg: "bg-red-100", border: "border-red-500", label: "Likes", emoji: "❤️" },
-  comments: { icon: MessageCircle, color: "text-green-500", bg: "bg-green-100", border: "border-green-500", label: "Comments", emoji: "💬" },
-  saves: { icon: Bookmark, color: "text-emerald-500", bg: "bg-emerald-100", border: "border-emerald-500", label: "Saves", emoji: "📥" },
-  shares: { icon: Share2, color: "text-emerald-500", bg: "bg-emerald-100", border: "border-emerald-500", label: "Shares", emoji: "🔄" },
-  reposts: { icon: Share2, color: "text-emerald-500", bg: "bg-emerald-100", border: "border-emerald-500", label: "Reposts", emoji: "🔁" },
+  views: { icon: Eye, color: "text-emerald-500", bg: "bg-emerald-500/15", border: "border-emerald-500", label: "Views", emoji: "👁️" },
+  likes: { icon: Heart, color: "text-red-500", bg: "bg-red-500/15", border: "border-red-500", label: "Likes", emoji: "❤️" },
+  comments: { icon: MessageCircle, color: "text-green-500", bg: "bg-green-500/15", border: "border-green-500", label: "Comments", emoji: "💬" },
+  saves: { icon: Bookmark, color: "text-emerald-500", bg: "bg-emerald-500/15", border: "border-emerald-500", label: "Saves", emoji: "📥" },
+  shares: { icon: Share2, color: "text-emerald-500", bg: "bg-emerald-500/15", border: "border-emerald-500", label: "Shares", emoji: "🔄" },
+  reposts: { icon: Share2, color: "text-emerald-500", bg: "bg-emerald-500/15", border: "border-emerald-500", label: "Reposts", emoji: "🔁" },
 };
 
 const STATUS_CONFIG = {
-  pending: { icon: Clock, color: "bg-emerald-100 text-emerald-700 border-emerald-300", symbol: "⏳" },
-  started: { icon: Play, color: "bg-emerald-100 text-emerald-700 border-emerald-300", symbol: "🔵" },
-  completed: { icon: CheckCircle2, color: "bg-green-100 text-green-700 border-green-300", symbol: "✅" },
-  failed: { icon: XCircle, color: "bg-red-100 text-red-700 border-red-300", symbol: "🔴" },
+  pending: { icon: Clock, color: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30", symbol: "⏳" },
+  started: { icon: Play, color: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30", symbol: "🔵" },
+  completed: { icon: CheckCircle2, color: "bg-green-500/15 text-green-400 border-green-500/30", symbol: "✅" },
+  failed: { icon: XCircle, color: "bg-red-500/15 text-red-400 border-red-500/30", symbol: "🔴" },
 };
 
 interface Run {
@@ -56,8 +56,8 @@ export function TypeHistoryTable({
   // Dynamic fallback for unknown engagement types
   const config = ENGAGEMENT_CONFIG[engagementType] || {
     icon: Eye,
-    color: "text-gray-500",
-    bg: "bg-gray-100",
+    color: "text-gray-400",
+    bg: "bg-white/5",
     border: "border-gray-500",
     label: engagementType?.charAt(0).toUpperCase() + engagementType?.slice(1) || "Items",
     emoji: "📦"
@@ -79,11 +79,11 @@ export function TypeHistoryTable({
           <p className="text-xs text-muted-foreground uppercase">Target</p>
           <p className="text-2xl font-bold">{targetQuantity.toLocaleString()}</p>
         </div>
-        <div className="p-4 rounded-xl bg-green-50 dark:bg-green-950/30 border border-green-200">
+        <div className="p-4 rounded-xl bg-green-500/10 dark:bg-green-950/30 border border-green-500/20">
           <p className="text-xs text-muted-foreground uppercase">Delivered</p>
           <p className="text-2xl font-bold text-green-600">{deliveredQuantity.toLocaleString()}</p>
         </div>
-        <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200">
+        <div className="p-4 rounded-xl bg-emerald-500/10 dark:bg-emerald-950/30 border border-emerald-500/20">
           <p className="text-xs text-muted-foreground uppercase">Remaining</p>
           <p className="text-2xl font-bold text-emerald-600">{remaining.toLocaleString()}</p>
         </div>
@@ -144,15 +144,15 @@ export function TypeHistoryTable({
                 <div
                   key={run.id}
                   className={`grid grid-cols-12 gap-2 p-3 text-sm items-center transition-colors ${
-                    isActive ? 'bg-emerald-50/80 dark:bg-emerald-950/20' : ''
+                    isActive ? 'bg-emerald-500/10/80 dark:bg-emerald-950/20' : ''
                   }`}
                 >
                   {/* Run Number */}
                   <div className="col-span-1">
                     <span className={`inline-flex items-center justify-center w-8 h-8 rounded-full text-xs font-bold ${
-                      effectiveStatus === 'completed' ? 'bg-green-100 text-green-700 border-2 border-green-300' :
-                      effectiveStatus === 'started' ? 'bg-emerald-100 text-emerald-700 border-2 border-emerald-300 animate-pulse' :
-                      effectiveStatus === 'failed' ? 'bg-red-100 text-red-700 border-2 border-red-300' :
+                      effectiveStatus === 'completed' ? 'bg-green-500/15 text-green-400 border-2 border-green-500/30' :
+                      effectiveStatus === 'started' ? 'bg-emerald-500/15 text-emerald-400 border-2 border-emerald-500/30 animate-pulse' :
+                      effectiveStatus === 'failed' ? 'bg-red-500/15 text-red-400 border-2 border-red-500/30' :
                       'bg-muted text-muted-foreground border-2 border-border'
                     }`}>
                       {run.run_number}
@@ -173,7 +173,7 @@ export function TypeHistoryTable({
                   <div className="col-span-1">
                     {run.variance_applied !== undefined && run.variance_applied !== 0 ? (
                       <Badge variant="secondary" className={`text-xs ${
-                        run.variance_applied > 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+                        run.variance_applied > 0 ? 'bg-green-500/15 text-green-400' : 'bg-red-500/15 text-red-400'
                       }`}>
                         {run.variance_applied > 0 ? '+' : ''}{run.variance_applied}
                       </Badge>

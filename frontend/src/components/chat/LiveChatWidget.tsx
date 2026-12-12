@@ -71,16 +71,16 @@ function ChatMessageContent({ message, isAdmin }: { message: string; isAdmin: bo
     const userMessageMatch = cleanMessage.match(/(?:💬\s*)?Message:\s*(.+?)(?:\n|---|$)/s);
 
     const headerIcon = isApproval ? (
-      <div className="w-10 h-10 rounded-xl bg-foreground flex items-center justify-center shadow-lg">
-        <Zap className="h-5 w-5 text-background" />
+      <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-lg">
+        <Zap className="h-5 w-5 text-primary-foreground" />
       </div>
     ) : isRejection ? (
       <div className="w-10 h-10 rounded-xl bg-muted-foreground flex items-center justify-center shadow-lg">
-        <Circle className="h-5 w-5 text-background" />
+        <Circle className="h-5 w-5 text-primary-foreground" />
       </div>
     ) : (
-      <div className="w-10 h-10 rounded-xl bg-foreground flex items-center justify-center shadow-lg">
-        <Crown className="h-5 w-5 text-background" />
+      <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-lg">
+        <Crown className="h-5 w-5 text-primary-foreground" />
       </div>
     );
 

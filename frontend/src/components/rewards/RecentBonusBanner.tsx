@@ -19,11 +19,11 @@ export function RecentBonusBanner() {
   });
   if (!data) return null;
   return (
-    <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 flex items-start gap-3">
+    <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4 flex items-start gap-3">
       <PartyPopper className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
       <div className="text-sm">
-        <p className="font-bold text-emerald-800">Congratulations! You received a {Number(data.bonus_percent)}% deposit bonus.</p>
-        <p className="text-emerald-700">₹{Number(data.bonus_inr).toLocaleString('en-IN')} bonus added on your ₹{Number(data.deposit_inr).toLocaleString('en-IN')} deposit.</p>
+        <p className="font-bold text-emerald-300">Congratulations! You received a {Number(data.bonus_percent)}% deposit bonus.</p>
+        <p className="text-emerald-400">₹{Number(data.bonus_inr).toLocaleString('en-IN')} bonus added on your ₹{Number(data.deposit_inr).toLocaleString('en-IN')} deposit.</p>
       </div>
     </div>
   );

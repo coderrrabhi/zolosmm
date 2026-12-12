@@ -101,7 +101,7 @@ export default function SingleOrder() {
     { label: 'Quality', value: service.quality || '—', icon: Star },
   ] : [];
 
-  const tones = ['bg-sky-100 text-sky-600','bg-amber-100 text-amber-500','bg-emerald-100 text-emerald-600','bg-blue-100 text-blue-600','bg-violet-100 text-violet-500','bg-orange-100 text-orange-500'];
+  const tones = ['bg-sky-500/15 text-sky-400','bg-amber-500/15 text-amber-400','bg-emerald-500/15 text-emerald-400','bg-blue-500/15 text-blue-400','bg-violet-500/15 text-violet-400','bg-orange-500/15 text-orange-400'];
   const field = "single-field h-14 rounded-full border border-primary/15 bg-primary/5 px-5 text-[15px] shadow-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-primary/25";
   const head = (t: string, dot = 'bg-primary') => <h2 className="flex items-center gap-2.5 text-lg font-extrabold text-primary"><span className={`h-2.5 w-2.5 rounded-full ${dot}`} />{t}</h2>;
 

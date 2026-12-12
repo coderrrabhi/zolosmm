@@ -13,7 +13,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!isLoading && !user) navigate('/auth');
+    if (!isLoading && !user) navigate('/?mode=signin#auth');
   }, [user, isLoading, navigate]);
 
   return (

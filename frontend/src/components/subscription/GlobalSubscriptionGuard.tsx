@@ -9,7 +9,7 @@ interface GlobalSubscriptionGuardProps {
 }
 
 // Routes still reachable during maintenance (admin needs to log in)
-const MAINTENANCE_ALLOWED_ROUTES = ['/auth'];
+const MAINTENANCE_ALLOWED_ROUTES = ['/auth', '/'];
 
 /**
  * ZERO-BLOCKING GLOBAL GUARD

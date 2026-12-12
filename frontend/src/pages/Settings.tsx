@@ -152,7 +152,7 @@ export default function Settings() {
   // Redirect if not authenticated
   useEffect(() => {
     if (!authLoading && !user) {
-      navigate('/auth');
+      navigate('/?mode=signin#auth');
     }
   }, [user, authLoading, navigate]);
 
@@ -295,7 +295,7 @@ export default function Settings() {
 
   const handleSignOut = async () => {
     await signOut();
-    navigate('/auth');
+    navigate('/?mode=signin#auth');
   };
 
   if (authLoading) {

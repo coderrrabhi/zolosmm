@@ -4,7 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { AdminGuard } from "@/components/admin/AdminGuard";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
 import { CurrencyProvider } from "@/hooks/useCurrency";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -15,7 +15,6 @@ import { AppErrorBoundary } from "@/components/app/AppErrorBoundary";
 // ALL pages eager-loaded for instantaneous navigation
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
-import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
 import Orders from "./pages/Orders";
 import SingleOrder from "./pages/SingleOrder";
@@ -86,6 +85,19 @@ const queryClient = new QueryClient({
   },
 });
 
+/**
+ * The old standalone /auth page is gone — auth lives on the landing page.
+ * Preserve query params and hash so Supabase email links (password
+ * recovery / confirmation tokens in the hash) still complete on landing.
+ */
+function AuthRedirect() {
+  const { search, hash } = useLocation();
+  const params = new URLSearchParams(search);
+  if (!params.get("mode")) params.set("mode", "signin");
+  const hasTokenHash = hash.includes("access_token=") || hash.includes("type=") || hash.includes("error");
+  return <Navigate to={`/?${params.toString()}${hasTokenHash ? hash : "#auth"}`} replace />;
+}
+
 const App = () => {
   useEffect(() => {
     const handleRejection = (e: PromiseRejectionEvent) => {
@@ -119,7 +131,7 @@ const App = () => {
                   <Routes>
                     {/* User pages */}
                     <Route path="/" element={<Index />} />
-                    <Route path="/auth" element={<Auth />} />
+                    <Route path="/auth" element={<AuthRedirect />} />
                     <Route path="/register" element={<RegisterRedirect />} />
                     <Route path="/referrals" element={<Referrals />} />
                     <Route path="/reviews" element={<Reviews />} />

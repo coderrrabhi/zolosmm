@@ -303,7 +303,7 @@ export function DeliveryPreview({ engagements, refreshKey = 0, platform = 'insta
           Each type has its own organic settings
         </p>
         <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-2">
-          <Badge className="flex items-center gap-1 bg-foreground text-background font-bold text-xs">
+          <Badge className="flex items-center gap-1 bg-primary text-primary-foreground font-bold text-xs">
             <Zap className="h-3 w-3" />
             {stats?.totalEngagements.toLocaleString()}
           </Badge>
@@ -396,7 +396,7 @@ export function DeliveryPreview({ engagements, refreshKey = 0, platform = 'insta
                             {format(event.time, 'HH:mm')}
                           </div>
                           
-                          <Badge className="font-mono text-[10px] sm:text-xs bg-foreground text-background font-bold px-1.5 sm:px-2">
+                          <Badge className="font-mono text-[10px] sm:text-xs bg-primary text-primary-foreground font-bold px-1.5 sm:px-2">
                             {config?.emoji} +{event.quantity.toLocaleString()}
                           </Badge>
                           <Badge variant="outline" className="text-[9px] sm:text-[10px] border-border text-foreground font-mono px-1 sm:px-2">

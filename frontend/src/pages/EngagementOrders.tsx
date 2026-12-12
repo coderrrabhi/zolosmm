@@ -43,11 +43,11 @@ const ENGAGEMENT_ICONS = {
 
 const STATUS_CONFIG = {
   pending: { color: "bg-secondary text-foreground border border-border", icon: Clock },
-  processing: { color: "bg-foreground text-background", icon: Play },
+  processing: { color: "bg-primary text-primary-foreground", icon: Play },
   completed: { color: "bg-secondary text-foreground border border-border", icon: CheckCircle2 },
   partial: { color: "bg-secondary text-foreground border border-border", icon: RefreshCw },
   failed: { color: "bg-secondary text-foreground border border-border", icon: XCircle },
-  started: { color: "bg-foreground text-background", icon: Play },
+  started: { color: "bg-primary text-primary-foreground", icon: Play },
 };
 
 const PAGE_SIZE = 25;
@@ -109,11 +109,11 @@ export default function EngagementOrders() {
   }, [hasNextPage, isFetchingNextPage, searchQuery, fetchNextPage]);
 
   if (!user && !authLoading) {
-    navigate('/auth');
+    navigate('/?mode=signin#auth');
     return null;
   }
   if (!user) {
-    navigate('/auth');
+    navigate('/?mode=signin#auth');
     return null;
   }
 

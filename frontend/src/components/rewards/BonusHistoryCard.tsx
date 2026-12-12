@@ -28,7 +28,7 @@ export function BonusHistoryCard() {
           <div className="grid grid-cols-3 gap-2 text-center text-xs">
             <div className="rounded-lg bg-muted p-2"><p className="font-bold">Below ₹{Number(t.tier1_min_inr)}</p><p>0%</p></div>
             <div className="rounded-lg bg-muted p-2"><p className="font-bold">₹{Number(t.tier1_min_inr)}+</p><p>{Number(t.tier1_percent)}% bonus</p></div>
-            <div className="rounded-lg bg-emerald-50 p-2"><p className="font-bold">₹{Number(t.tier2_min_inr)}+</p><p>{Number(t.tier2_percent)}% bonus</p></div>
+            <div className="rounded-lg bg-emerald-500/10 p-2"><p className="font-bold">₹{Number(t.tier2_min_inr)}+</p><p>{Number(t.tier2_percent)}% bonus</p></div>
           </div>) : <p className="text-sm text-muted-foreground">Deposit bonus is currently paused.</p>)}
         {terms && terms.referralFeePercent > 0 && <p className="text-xs text-muted-foreground">You joined with a referral link: {terms.referralFeePercent}% of each deposit goes to the person who referred you.</p>}
         {data.length > 0 && (

@@ -18,65 +18,65 @@ input[type="number"] {
 
 @layer base {
   :root {
-    /* White and sky-blue shared application theme. */
-    --background: 0 0% 100%;
-    --foreground: 218 35% 12%;
+    /* Dark theme matching the landing page: near-black + lime. */
+    --background: 240 20% 5%;
+    --foreground: 240 5% 96%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 218 35% 12%;
+    --card: 240 15% 10%;
+    --card-foreground: 240 5% 96%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 218 35% 12%;
+    --popover: 240 15% 12%;
+    --popover-foreground: 240 5% 96%;
 
-    --primary: 210 88% 38%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 84 100% 50%;
+    --primary-foreground: 240 20% 5%;
 
-    --secondary: 210 75% 96%;
-    --secondary-foreground: 218 35% 12%;
+    --secondary: 240 14% 14%;
+    --secondary-foreground: 240 5% 96%;
 
-    --muted: 210 75% 95%;
-    --muted-foreground: 215 18% 33%;
+    --muted: 240 13% 13%;
+    --muted-foreground: 218 11% 65%;
 
-    --accent: 210 88% 38%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 240 14% 16%;
+    --accent-foreground: 240 5% 96%;
 
-    --success: 158 72% 32%;
-    --success-foreground: 0 0% 100%;
+    --success: 158 64% 42%;
+    --success-foreground: 240 20% 5%;
 
     --warning: 44 100% 58%;
     --warning-foreground: 232 65% 11%;
 
-    --destructive: 354 90% 58%;
+    --destructive: 354 90% 62%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 75% 88%;
-    --input: 210 75% 88%;
-    --ring: 210 88% 38%;
+    --border: 240 12% 18%;
+    --input: 240 12% 20%;
+    --ring: 84 100% 50%;
 
     --radius: 0.5rem;
 
     /* bold brand extras */
-    --electric: 210 88% 42%;
-    --hot: 210 88% 40%;
-    --sun: 202 85% 48%;
-    --mint: 210 88% 48%;
+    --electric: 84 100% 50%;
+    --hot: 84 100% 45%;
+    --sun: 70 100% 55%;
+    --mint: 150 80% 45%;
 
-    --gradient-hero: linear-gradient(135deg, hsl(218 35% 12%), hsl(210 88% 40%));
-    --gradient-hot: linear-gradient(135deg, hsl(210 88% 40%), hsl(210 88% 40%));
-    --gradient-sun: linear-gradient(135deg, hsl(202 85% 48%), hsl(210 88% 44%));
+    --gradient-hero: linear-gradient(135deg, hsl(84 100% 55%), hsl(84 100% 42%));
+    --gradient-hot: linear-gradient(135deg, hsl(84 100% 50%), hsl(84 100% 42%));
+    --gradient-sun: linear-gradient(135deg, hsl(70 100% 55%), hsl(84 100% 45%));
 
-    --shadow-soft: 0 6px 24px hsl(210 88% 38% / 0.10);
-    --shadow-bold: 0 18px 40px -12px hsl(210 88% 38% / 0.45);
-    --shadow-glow: 0 0 36px hsl(210 88% 46% / 0.28);
+    --shadow-soft: 0 6px 24px hsl(0 0% 0% / 0.45);
+    --shadow-bold: 0 18px 40px -12px hsl(84 100% 50% / 0.35);
+    --shadow-glow: 0 0 36px hsl(84 100% 50% / 0.25);
 
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 218 35% 12%;
-    --sidebar-primary: 210 88% 38%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 75% 96%;
-    --sidebar-accent-foreground: 215 35% 14%;
-    --sidebar-border: 210 75% 88%;
-    --sidebar-ring: 210 88% 38%;
+    --sidebar-background: 240 18% 7%;
+    --sidebar-foreground: 240 5% 96%;
+    --sidebar-primary: 84 100% 50%;
+    --sidebar-primary-foreground: 240 20% 5%;
+    --sidebar-accent: 240 14% 14%;
+    --sidebar-accent-foreground: 240 5% 96%;
+    --sidebar-border: 240 12% 18%;
+    --sidebar-ring: 84 100% 50%;
   }
 }
 
@@ -119,8 +119,8 @@ html {
   }
 
   ::selection {
-    background: hsl(var(--sun) / 0.55);
-    color: hsl(var(--foreground));
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
   }
 
 
@@ -155,12 +155,12 @@ html {
 
   /* ════ BOLD BLOCKS ════ */
   .block-electric {
-    @apply relative overflow-hidden text-white;
+    @apply relative overflow-hidden text-primary-foreground;
     background: var(--gradient-hero);
   }
 
   .block-hot {
-    @apply relative overflow-hidden text-white;
+    @apply relative overflow-hidden text-primary-foreground;
     background: var(--gradient-hot);
   }
 
@@ -181,7 +181,7 @@ html {
 
   /* ════ BUTTONS ════ */
   .btn-3d {
-    @apply relative overflow-hidden font-extrabold rounded-full flex items-center justify-center transition-all duration-200 text-white;
+    @apply relative overflow-hidden font-extrabold rounded-full flex items-center justify-center transition-all duration-200 text-primary-foreground;
     background: var(--gradient-hero);
     box-shadow: var(--shadow-bold);
   }
@@ -234,8 +234,8 @@ html {
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus,
   input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 100px hsl(30 20% 98%) inset !important;
-    -webkit-text-fill-color: hsl(240 20% 12%) !important;
+    -webkit-box-shadow: 0 0 0 100px hsl(240 15% 12%) inset !important;
+    -webkit-text-fill-color: hsl(240 5% 96%) !important;
     transition: background-color 5000s ease-in-out 0s;
   }
 }

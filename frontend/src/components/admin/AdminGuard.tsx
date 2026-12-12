@@ -48,21 +48,21 @@ export function AdminGuard({ children }: AdminGuardProps) {
 
   if (isLoading || verified === null) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: 'linear-gradient(180deg, #f0fdf4 0%, #dcfce7 40%, #bbf7d0 70%, #f0fdf4 100%)' }}>
+      <div className="min-h-screen flex items-center justify-center" style={{ background: 'radial-gradient(60rem 30rem at 50% -12rem, rgba(166,255,0,.12), transparent 65%), linear-gradient(180deg, #0A0A0F 0%, #101018 100%)' }}>
         <Loader2 className="w-8 h-8 animate-spin text-green-500" />
       </div>
     );
   }
 
-  if (!user) return <Navigate to="/auth" replace />;
+  if (!user) return <Navigate to="/?mode=signin#auth" replace />;
 
   if (!verified) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: 'linear-gradient(180deg, #f0fdf4 0%, #dcfce7 40%, #bbf7d0 70%, #f0fdf4 100%)' }}>
-        <div className="text-center p-8 bg-white/80 rounded-2xl shadow-lg max-w-md">
+      <div className="min-h-screen flex items-center justify-center" style={{ background: 'radial-gradient(60rem 30rem at 50% -12rem, rgba(166,255,0,.12), transparent 65%), linear-gradient(180deg, #0A0A0F 0%, #101018 100%)' }}>
+        <div className="text-center p-8 bg-card/95 border border-border rounded-2xl shadow-lg max-w-md">
           <ShieldAlert className="w-16 h-16 text-red-500 mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Access Denied</h2>
-          <p className="text-gray-600">You don't have admin privileges.</p>
+          <h2 className="text-2xl font-bold text-foreground mb-2">Access Denied</h2>
+          <p className="text-muted-foreground">You don't have admin privileges.</p>
         </div>
       </div>
     );

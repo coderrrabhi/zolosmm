@@ -69,7 +69,7 @@ export function MobileBottomNav() {
     <>
       <header className="fixed top-0 left-0 right-0 z-40 lg:hidden">
         <div className="member-mobile-header flex items-center justify-between h-14 px-4"
-          style={{ background: 'rgba(255,255,255,.92)', backdropFilter: 'blur(14px)', borderBottom: '1px solid hsl(var(--member-line))', boxShadow: '0 6px 20px hsl(var(--member-green) / 0.08)' }}>
+          style={{ background: 'rgba(10,10,15,.92)', backdropFilter: 'blur(14px)', borderBottom: '1px solid hsl(var(--member-line))', boxShadow: '0 6px 20px hsl(var(--member-green) / 0.08)' }}>
           <Button variant="ghost" size="icon" onClick={() => setSidebarOpen(true)} aria-label="Open navigation menu" className="flex items-center justify-center w-11 h-11 rounded-lg" style={{ border: '1px solid hsl(var(--member-line))', background: 'hsl(var(--member-green) / 0.1)' }}>
             <Menu className="w-4 h-4" style={{ color: 'hsl(var(--member-green-deep))' }} />
           </Button>
@@ -97,7 +97,7 @@ export function MobileBottomNav() {
 
       {sidebarOpen && (
         <>
-          <div className="fixed inset-0 bg-foreground/30 z-50 lg:hidden backdrop-blur-sm" onClick={() => setSidebarOpen(false)} />
+          <div className="fixed inset-0 bg-black/60 z-50 lg:hidden backdrop-blur-sm" onClick={() => setSidebarOpen(false)} />
           <div className="fixed inset-y-0 left-0 z-50 w-[85vw] max-w-[300px] lg:hidden shadow-2xl">
             <Sidebar onClose={() => setSidebarOpen(false)} />
           </div>

@@ -1,0 +1,546 @@
+import { useMemo, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import {
+  ArrowRight, BadgeCheck, Bookmark, Check, CreditCard, Eye, Gauge, Headphones,
+  Heart, Layers, LifeBuoy, Loader2, Lock, Mail, Menu, MessageCircle, Package, Play,
+  Plus, Rocket, Send, Share2, ShieldCheck, Sparkles, Star, Timer, TrendingUp,
+  Users, Wallet, X, Zap,
+} from 'lucide-react';
+
+import { PageMeta } from '@/components/seo/PageMeta';
+import { PublicReviews } from '@/components/reviews/PublicReviews';
+import { PlatformIcon } from '@/components/PlatformIcon';
+import { useAuth } from '@/hooks/useAuth';
+import './zolo-home.css';
+
+const navLinks = [
+  { label: 'Services', href: '#services' },
+  { label: 'Why ZoloSMM', href: '#why' },
+  { label: 'How It Works', href: '#how' },
+  { label: 'FAQ', href: '#faq' },
+];
+
+const platformStrip = [
+  { key: 'instagram', name: 'Instagram', color: '#e1306c' },
+  { key: 'tiktok', name: 'TikTok', color: '#25f4ee' },
+  { key: 'youtube', name: 'YouTube', color: '#ff0033' },
+  { key: 'telegram', name: 'Telegram', color: '#229ed9' },
+  { key: 'facebook', name: 'Facebook', color: '#1877f2' },
+  { key: 'twitter', name: 'Twitter / X', color: '#e7e9ea' },
+];
+
+const serviceRows = [
+  { key: 'instagram', name: 'Instagram', color: '#e1306c', items: ['Likes', 'Views', 'Comments', 'Shares', 'Saves', 'Followers'] },
+  { key: 'tiktok', name: 'TikTok', color: '#25f4ee', items: ['Views', 'Likes', 'Shares', 'Saves', 'Followers'] },
+  { key: 'youtube', name: 'YouTube', color: '#ff0033', items: ['Views', 'Likes', 'Subscribers', 'Shorts Views'] },
+  { key: 'telegram', name: 'Telegram', color: '#229ed9', items: ['Members', 'Post Views', 'Reactions'] },
+  { key: 'facebook', name: 'Facebook', color: '#1877f2', items: ['Followers', 'Likes', 'Views'] },
+  { key: 'twitter', name: 'Twitter / X', color: '#e7e9ea', items: ['Followers', 'Likes', 'Views', 'Reposts'] },
+];
+
+const bundleCards = [
+  {
+    key: 'instagram', name: 'Instagram Engagement Bundle', color: '#e1306c',
+    text: 'Likes, views, comments, shares and saves for your post or Reel — one order, delivered together at a natural pace.',
+    chips: ['Likes', 'Views', 'Comments', 'Shares', 'Saves'],
+  },
+  {
+    key: 'tiktok', name: 'TikTok Engagement Bundle', color: '#25f4ee',
+    text: 'Views, likes, shares and saves for your video in a single bundle, paced like real audience growth.',
+    chips: ['Views', 'Likes', 'Shares', 'Saves'],
+  },
+];
+
+const bigCards = [
+  {
+    key: 'instagram', color: '#e1306c', title: 'Instagram Engagement',
+    text: 'Full bundles for posts and Reels — likes, views, comments, shares and saves that grow together, not in a fake spike.',
+  },
+  {
+    key: 'tiktok', color: '#25f4ee', title: 'TikTok Engagement',
+    text: 'Views, likes, shares and saves for your videos, delivered steadily so your growth curve looks organic.',
+  },
+  {
+    key: 'youtube', color: '#ff0033', title: 'YouTube Engagement',
+    text: 'Views and likes for videos and Shorts, paced over time with live tracking from your dashboard.',
+  },
+];
+
+const curves = {
+  organic: { label: 'Organic', note: 'Slow start, steady peak, soft finish — best for everyday posts.', pts: [2, 8, 20, 42, 66, 84, 94, 100] },
+  viral: { label: 'Viral Push', note: 'Faster rise in the first hours to help new posts get noticed.', pts: [2, 16, 44, 72, 88, 95, 98, 100] },
+  steady: { label: 'Steady Drip', note: 'Even, gentle delivery across the whole time window.', pts: [2, 15, 29, 43, 57, 71, 86, 100] },
+} as const;
+type CurveKey = keyof typeof curves;
+
+const trustedCards = [
+  { icon: Lock, grad: 'linear-gradient(135deg,#7c3aed,#db2777)', title: 'No Password Required', text: 'We only need your public post link. Your account password is never asked for and never needed.' },
+  { icon: CreditCard, grad: 'linear-gradient(135deg,#f59e0b,#ef4444)', title: 'Secure Payments', text: 'Top up your wallet with UPI or USDT crypto. See the full price before you order — no hidden charges.' },
+  { icon: ShieldCheck, grad: 'linear-gradient(135deg,#2563eb,#7c3aed)', title: 'Reliable Engagement', text: 'Human-paced delivery with natural growth curves, so your post grows the way a real viral post does.' },
+  { icon: Users, grad: 'linear-gradient(135deg,#db2777,#f59e0b)', title: 'Built for Creators & Resellers', text: 'One wallet for every platform, live order tracking, and a standard API v2 for reseller panels.' },
+];
+
+const whyCards = [
+  { icon: BadgeCheck, grad: 'linear-gradient(135deg,#7c3aed,#2563eb)', title: 'Guarantee Service', text: 'Every order is monitored from start to finish, with live status in your dashboard.' },
+  { icon: Zap, grad: 'linear-gradient(135deg,#f59e0b,#db2777)', title: 'Fast Start', text: 'Most campaigns begin within minutes. Bigger volumes are paced over hours or days.' },
+  { icon: Headphones, grad: 'linear-gradient(135deg,#db2777,#7c3aed)', title: 'Support When You Need It', text: 'Live chat on the site and a support ticket system inside your account.' },
+  { icon: Star, grad: 'linear-gradient(135deg,#f59e0b,#ef4444)', title: 'Quality Engagement', text: 'Real, organic-style interaction — no bot bursts and no fake spikes on your profile.' },
+  { icon: Timer, grad: 'linear-gradient(135deg,#ef4444,#f59e0b)', title: 'Instant Order Processing', text: 'Paste your link, pick a bundle, and your order starts moving right away.' },
+  { icon: Lock, grad: 'linear-gradient(135deg,#7c3aed,#db2777)', title: 'Privacy & Confidentiality', text: 'Only a public link is needed. Your login details stay yours, always.' },
+];
+
+const steps = [
+  { icon: Sparkles, title: 'Create your free account', text: 'Sign up in seconds with just your email. No credit card needed.' },
+  { icon: Wallet, title: 'Add balance', text: 'Top up your wallet with any UPI app or USDT crypto — balance updates automatically.' },
+  { icon: Package, title: 'Place your engagement order', text: 'Paste your post link, pick a full engagement bundle, and watch it grow at a natural pace.' },
+];
+
+const faqs = [
+  {
+    q: 'What is an engagement panel?',
+    a: 'It is a dashboard where you order social media engagement — likes, views, comments, shares and saves — for your posts, and track delivery live from one wallet.',
+  },
+  {
+    q: 'How do engagement bundles work?',
+    a: 'Instead of ordering likes, views and comments separately, a bundle delivers them together in one order, paced naturally so the growth looks organic.',
+  },
+  {
+    q: 'Is the engagement really organic?',
+    a: 'Delivery is human-paced with natural growth curves — slow start, strong middle, gentle finish. No bot bursts, no fake spikes, nothing machine-made on your profile.',
+  },
+  {
+    q: 'How do I add balance to my account?',
+    a: 'Top up your wallet with UPI or USDT crypto. Your balance updates automatically and is only used for orders you place.',
+  },
+  {
+    q: 'Do you need my password?',
+    a: 'Never. We only need the public link to your post or profile. Your password is never asked for.',
+  },
+  {
+    q: 'How fast does an order start?',
+    a: 'Most campaigns begin within minutes. Bigger volumes are spread over hours or days so growth stays natural.',
+  },
+  {
+    q: 'Which platforms are supported?',
+    a: 'Instagram (including Reels), TikTok, YouTube (including Shorts), Telegram, Facebook and Twitter / X — all from one wallet.',
+  },
+  {
+    q: 'Can resellers connect their own panel?',
+    a: 'Yes. ZoloSMM offers a standard API v2 so you can connect your own panel in minutes.',
+  },
+];
+
+function ArrowChip() {
+  return <span className="zl-chip" aria-hidden="true"><ArrowRight size={15} strokeWidth={2.6} /></span>;
+}
+
+function CurveChart({ pts }: { pts: readonly number[] }) {
+  const { d, area, xy } = useMemo(() => {
+    const w = 640, h = 260, pad = 14;
+    const points = pts.map((p, i) => [(i / (pts.length - 1)) * (w - pad * 2) + pad, h - (p / 100) * (h - 44) - 26]);
+    let path = `M ${points[0][0]} ${points[0][1]}`;
+    for (let i = 1; i < points.length; i++) {
+      const [x0, y0] = points[i - 1]; const [x1, y1] = points[i]; const cx = (x0 + x1) / 2;
+      path += ` C ${cx} ${y0}, ${cx} ${y1}, ${x1} ${y1}`;
+    }
+    return { d: path, area: `${path} L ${points[points.length - 1][0]} ${h - 8} L ${points[0][0]} ${h - 8} Z`, xy: points };
+  }, [pts]);
+  return (
+    <svg viewBox="0 0 640 260" className="zl-chart" role="img" aria-label="Illustrative engagement growth chart">
+      <defs>
+        <linearGradient id="zlArea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#a6ff00" stopOpacity="0.34" />
+          <stop offset="100%" stopColor="#a6ff00" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {[52, 104, 156, 208].map((y) => <line key={y} x1="14" x2="626" y1={y} y2={y} className="zl-grid" />)}
+      <path d={area} fill="url(#zlArea)" />
+      <path d={d} className="zl-line" />
+      {xy.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="5" className="zl-dot" />)}
+    </svg>
+  );
+}
+
+const Index = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [curve, setCurve] = useState<CurveKey>('organic');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [remember, setRemember] = useState(true);
+  const [loginError, setLoginError] = useState('');
+  const [signingIn, setSigningIn] = useState(false);
+  const { signIn } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoginError('');
+    if (!email.trim() || !password) { setLoginError('Enter your email and password.'); return; }
+    setSigningIn(true);
+    try {
+      const { error } = await signIn(email.trim(), password);
+      if (error) {
+        const msg = error.message.toLowerCase();
+        if (msg.includes('invalid login credentials')) setLoginError('Incorrect email or password.');
+        else if (msg.includes('email not confirmed')) setLoginError('Please verify your email first.');
+        else if (msg.includes('rate limit')) setLoginError('Too many attempts. Try again in 5 mins.');
+        else setLoginError('Login failed. Please try again.');
+        return;
+      }
+      navigate('/engagement-order', { replace: true });
+    } catch {
+      setLoginError('Something went wrong. Please try again.');
+    } finally {
+      setSigningIn(false);
+    }
+  };
+
+  return (
+    <div className="zl">
+      <PageMeta
+        title="ZoloSMM — Engagement Panel for Social Media Growth"
+        description="Full engagement bundles for Instagram, TikTok, YouTube and more — likes, views, comments, shares and saves delivered at a natural pace, with UPI & USDT wallet and live tracking."
+        canonicalPath="/"
+        breadcrumbs={[{ name: 'Home', path: '/' }]}
+      />
+
+      <header className="zl-nav">
+        <div className="zl-wrap zl-nav-row">
+          <Link to="/" className="zl-brand" aria-label="ZoloSMM home">
+            <img src="/zolo-logo.png" alt="" className="zl-logo" />
+            <span>Zolo<b>SMM</b></span>
+          </Link>
+          <nav className="zl-nav-links">
+            {navLinks.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
+          </nav>
+          <div className="zl-nav-cta">
+            <Link to="/support" className="zl-live-pill">
+              <span className="zl-live-dot"><Headphones size={16} /></span>
+              <span className="zl-live-text"><strong>Live chat</strong><em>Online now</em></span>
+            </Link>
+            <Link to="/auth?mode=signup" className="zl-btn zl-btn-lime">Sign up <ArrowChip /></Link>
+          </div>
+          <button className="zl-menu" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+        {menuOpen && (
+          <div className="zl-wrap zl-mobile-menu">
+            {navLinks.map((l) => <a key={l.href} href={l.href} onClick={() => setMenuOpen(false)}>{l.label}</a>)}
+            <Link to="/support" onClick={() => setMenuOpen(false)}>Live chat / Support</Link>
+            <Link to="/auth?mode=signup" className="zl-btn zl-btn-lime" onClick={() => setMenuOpen(false)}>Sign up <ArrowChip /></Link>
+          </div>
+        )}
+      </header>
+
+      {/* HERO */}
+      <section className="zl-wrap zl-hero">
+        <h1>
+          The Best{' '}
+          <span className="zl-hl zl-hl-lime"><Rocket size={44} className="zl-hl-icon" /> Engagement</span>
+          <br />Panel for Social Media Growth
+        </h1>
+        <p className="zl-hero-sub">
+          Full engagement bundles — likes, views, comments, shares and saves — delivered at a
+          natural, human pace for Instagram, TikTok, YouTube, Telegram, Facebook and X.
+          Paste your link, pick a bundle, and watch your post grow.
+        </p>
+
+        <form className="zl-login-card" onSubmit={handleLogin}>
+          <div className="zl-login-row">
+            <label className="zl-field">
+              <Mail size={17} />
+              <input type="email" placeholder="Email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            </label>
+            <label className="zl-field">
+              <Lock size={17} />
+              <input type="password" placeholder="Password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            </label>
+            <button type="submit" className="zl-btn zl-btn-lime zl-btn-login" disabled={signingIn}>
+              {signingIn ? <Loader2 size={18} className="zl-spin" /> : <>Sign in <ArrowChip /></>}
+            </button>
+          </div>
+          {loginError && <p className="zl-login-error">{loginError}</p>}
+          <div className="zl-login-meta">
+            <label className="zl-remember">
+              <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Remember me
+            </label>
+            <Link to="/auth" className="zl-forgot">Forgot password?</Link>
+            <span className="zl-login-signup">Don&apos;t have an account? <Link to="/auth?mode=signup">Sign up for free!</Link></span>
+          </div>
+        </form>
+
+        <div className="zl-hero-cta">
+          <a href="#services" className="zl-btn zl-btn-lime zl-btn-lg">Our Services <ArrowChip /></a>
+          <a href="#how" className="zl-btn zl-btn-dark zl-btn-lg"><span className="zl-play"><Play size={13} fill="currentColor" /></span> How It Works</a>
+        </div>
+
+        <ul className="zl-hero-points">
+          <li><Check size={15} /> No password needed</li>
+          <li><Check size={15} /> UPI + USDT wallet</li>
+          <li><Check size={15} /> Live order tracking</li>
+          <li><Check size={15} /> Reseller API v2</li>
+        </ul>
+      </section>
+
+      {/* PLATFORM STRIP */}
+      <section className="zl-strip" aria-label="Supported platforms">
+        <p>Engagement for the platforms you use</p>
+        <div className="zl-strip-row">
+          {platformStrip.map((p) => (
+            <span key={p.key} className="zl-strip-item" style={{ color: p.color }}>
+              <PlatformIcon platform={p.key} className="zl-strip-icon" />
+              <em>{p.name}</em>
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section id="services" className="zl-wrap zl-section">
+        <h2>Our <span className="zl-hl zl-hl-lime"><Sparkles size={34} className="zl-hl-icon" /> Services</span></h2>
+        <p className="zl-sub">
+          Explore engagement services for likes, views, comments, shares, saves and followers
+          across the platforms you already post on. Choose a bundle that fits your goal and
+          manage everything from one dashboard.
+        </p>
+
+        <div className="zl-bundles">
+          {bundleCards.map((b) => (
+            <article key={b.key} className="zl-bundle-card">
+              <span className="zl-bundle-icon" style={{ color: b.color, boxShadow: `0 0 34px ${b.color}55` }}>
+                <PlatformIcon platform={b.key} className="zl-bundle-svg" />
+              </span>
+              <h3>{b.name}</h3>
+              <p>{b.text}</p>
+              <div className="zl-chips">{b.chips.map((c) => <span key={c}>{c}</span>)}</div>
+              <Link to="/engagement-order" className="zl-view-link">Order Bundle <ArrowRight size={15} /></Link>
+            </article>
+          ))}
+        </div>
+
+        <div className="zl-service-grid">
+          {serviceRows.map((s) => (
+            <article key={s.key} className="zl-service-row">
+              <span className="zl-service-icon" style={{ color: s.color }}>
+                <PlatformIcon platform={s.key} className="zl-service-svg" />
+              </span>
+              <div>
+                <h3>{s.name}</h3>
+                <p>{s.items.join(' · ')}</p>
+              </div>
+              <Link to="/engagement-order" aria-label={`${s.name} services`} className="zl-service-go"><Plus size={16} /></Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ONE PANEL */}
+      <section className="zl-wrap zl-section">
+        <h2>One Panel for <span className="zl-hl zl-hl-violet"><Layers size={34} className="zl-hl-icon" /> All Your Engagement</span><br />Across Every Platform</h2>
+        <p className="zl-sub">
+          Manage engagement across Instagram, TikTok, YouTube, Telegram, Facebook and X from
+          one dashboard. Find the bundle you need and track every order live.
+        </p>
+        <div className="zl-big-grid">
+          {bigCards.map((c) => (
+            <article key={c.key} className="zl-big-card" style={{ boxShadow: `0 24px 60px -30px ${c.color}88` }}>
+              <span className="zl-big-icon" style={{ color: c.color, boxShadow: `0 0 30px ${c.color}66` }}>
+                <PlatformIcon platform={c.key} className="zl-big-svg" />
+              </span>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+              <Link to="/engagement-order" className="zl-view-link">View Service <ArrowRight size={15} /></Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* GROWTH CHART */}
+      <section id="curves" className="zl-wrap zl-section">
+        <h2>See Your Engagement <span className="zl-hl zl-hl-lime"><TrendingUp size={34} className="zl-hl-icon" /> Grow Naturally</span></h2>
+        <p className="zl-sub">
+          No sudden spikes that look machine-made. Every order follows a delivery curve —
+          pick the pace that matches your post.
+        </p>
+        <div className="zl-chart-card">
+          <div className="zl-chart-head">
+            <div className="zl-chart-legend">
+              <span><Heart size={15} /> Likes</span>
+              <span><Eye size={15} /> Views</span>
+              <span><MessageCircle size={15} /> Comments</span>
+              <span><Share2 size={15} /> Shares</span>
+              <span><Bookmark size={15} /> Saves</span>
+            </div>
+            <div className="zl-curve-tabs" role="tablist" aria-label="Delivery curve">
+              {(Object.keys(curves) as CurveKey[]).map((k) => (
+                <button key={k} role="tab" aria-selected={curve === k} className={curve === k ? 'active' : ''} onClick={() => setCurve(k)}>
+                  {curves[k].label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <CurveChart pts={curves[curve].pts} />
+          <div className="zl-chart-axis">
+            <span>Day 1</span><span>Day 2</span><span>Day 3</span><span>Day 4</span><span>Day 5</span><span>Day 6</span><span>Day 7</span>
+          </div>
+          <p className="zl-chart-note"><Gauge size={15} /> {curves[curve].note} <em>(illustrative curve)</em></p>
+        </div>
+      </section>
+
+      {/* AFFORDABLE */}
+      <section className="zl-wrap zl-section zl-centre">
+        <h2>Affordable, Fast and <span className="zl-hl zl-hl-lime"><Rocket size={34} className="zl-hl-icon" /> Built for Engagement</span></h2>
+        <p className="zl-sub">
+          ZoloSMM brings together engagement bundles, a simple wallet and live tracking in one
+          panel. From likes and views to comments, shares and saves, you see the price before
+          you order — and top up in seconds with UPI or USDT.
+        </p>
+        <div className="zl-highlights">
+          <div><strong>24/7</strong><span>Live Order Tracking</span></div>
+          <div><strong>UPI + USDT</strong><span>Instant Wallet Top-up</span></div>
+          <div><strong>API v2</strong><span>Reseller Ready</span></div>
+        </div>
+      </section>
+
+      {/* TRUSTED */}
+      <section className="zl-wrap zl-section">
+        <h2>Trusted and Proven <span className="zl-hl zl-hl-blue"><ShieldCheck size={34} className="zl-hl-icon" /> Engagement Services</span></h2>
+        <p className="zl-sub">
+          Every platform has different growth needs, and choosing the right engagement starts
+          with clear options. ZoloSMM keeps it simple: public link in, natural growth out.
+        </p>
+        <div className="zl-card-grid zl-grid-4">
+          {trustedCards.map(({ icon: Icon, grad, title, text }) => (
+            <article key={title} className="zl-card">
+              <span className="zl-tile" style={{ background: grad }}><Icon size={24} /></span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* REVIEWS (real, from database) */}
+      <PublicReviews />
+
+      {/* HOW IT WORKS */}
+      <section id="how" className="zl-wrap zl-section">
+        <h2>How to Use the <span className="zl-hl zl-hl-blue"><Rocket size={34} className="zl-hl-icon" /> ZoloSMM</span> Panel</h2>
+        <p className="zl-sub">
+          Get started in three simple steps. Create your account, add funds to your balance,
+          and place your first engagement order.
+        </p>
+        <div className="zl-card-grid zl-grid-3">
+          {steps.map(({ icon: Icon, title, text }, i) => (
+            <article key={title} className="zl-card zl-step">
+              <span className="zl-step-num">{i + 1}</span>
+              <span className="zl-tile zl-tile-lime"><Icon size={24} /></span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* WHY */}
+      <section id="why" className="zl-wrap zl-section">
+        <h2>Why Choose <span className="zl-hl zl-hl-violet"><Sparkles size={34} className="zl-hl-icon" /> ZoloSMM?</span></h2>
+        <p className="zl-sub">
+          ZoloSMM combines affordable engagement bundles, natural-paced delivery and real
+          support in one panel. Track orders, manage your wallet and grow every platform
+          from a single dashboard.
+        </p>
+        <div className="zl-card-grid zl-grid-3">
+          {whyCards.map(({ icon: Icon, grad, title, text }) => (
+            <article key={title} className="zl-card">
+              <span className="zl-tile" style={{ background: grad }}><Icon size={24} /></span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="zl-wrap zl-section">
+        <h2><span className="zl-hl zl-hl-blue"><MessageCircle size={34} className="zl-hl-icon" /> FAQ</span></h2>
+        <p className="zl-sub">
+          Find answers to common questions about engagement bundles, adding balance and
+          tracking orders. Still stuck? <Link to="/support" className="zl-inline-link">Talk to support</Link>.
+        </p>
+        <div className="zl-faq-grid">
+          {faqs.map((f, i) => (
+            <div key={f.q} className={`zl-faq-item ${openFaq === i ? 'open' : ''}`}>
+              <button onClick={() => setOpenFaq(openFaq === i ? null : i)} aria-expanded={openFaq === i}>
+                <span>{f.q}</span>
+                <span className="zl-faq-toggle">{openFaq === i ? <X size={15} /> : <Plus size={15} />}</span>
+              </button>
+              {openFaq === i && <p>{f.a}</p>}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="zl-wrap zl-cta">
+        <h2>Ready to grow your <span className="zl-hl zl-hl-lime">engagement?</span></h2>
+        <p>Create your free ZoloSMM account and place your first bundle order today.</p>
+        <Link to="/auth?mode=signup" className="zl-btn zl-btn-lime zl-btn-lg">Get Started Free <ArrowChip /></Link>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="zl-footer">
+        <div className="zl-wrap zl-foot-grid">
+          <div className="zl-foot-brand">
+            <Link to="/" className="zl-brand">
+              <img src="/zolo-logo.png" alt="" className="zl-logo" />
+              <span>Zolo<b>SMM</b></span>
+            </Link>
+            <p>Full engagement bundles with natural-paced delivery, live tracking, a simple wallet and a reseller API.</p>
+            <div className="zl-foot-socials">
+              {platformStrip.slice(0, 5).map((p) => (
+                <span key={p.key} style={{ color: p.color }}><PlatformIcon platform={p.key} className="zl-foot-svg" /></span>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h4>Services</h4>
+            <a href="#services">Engagement Bundles</a>
+            <a href="#curves">Delivery Curves</a>
+            <Link to="/engagement-order">Place an Order</Link>
+            <Link to="/api-access">Reseller API</Link>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <Link to="/about">About us</Link>
+            <Link to="/reviews">Reviews</Link>
+            <Link to="/referrals">Referrals</Link>
+            <Link to="/contact">Contact</Link>
+          </div>
+          <div>
+            <h4>Support</h4>
+            <Link to="/support"><LifeBuoy size={14} /> Support</Link>
+            <a href="#faq">FAQ</a>
+            <Link to="/auth">Sign in</Link>
+            <Link to="/auth?mode=signup">Sign up</Link>
+          </div>
+          <div>
+            <h4>Legal</h4>
+            <Link to="/terms">Terms</Link>
+            <Link to="/privacy">Privacy</Link>
+            <Link to="/refund">Refunds</Link>
+            <Link to="/cookies">Cookies</Link>
+          </div>
+        </div>
+        <div className="zl-wrap zl-copy">
+          <span>© {new Date().getFullYear()} ZoloSMM. All rights reserved.</span>
+          <span className="zl-copy-note"><Send size={13} /> Engagement, delivered naturally.</span>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default Index;

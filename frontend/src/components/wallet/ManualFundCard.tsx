@@ -68,7 +68,7 @@ export default function ManualFundCard() {
         label="Open Telegram"
         loadingLabel=""
       />
-      <p className="mt-3 text-[11px] text-center text-slate-500 flex items-center justify-center gap-1">
+      <p className="mt-3 text-[11px] text-center text-muted-foreground flex items-center justify-center gap-1">
         <Send className="h-3 w-3" /> Message pre-filled · replies in minutes
       </p>
     </SimpleCard>

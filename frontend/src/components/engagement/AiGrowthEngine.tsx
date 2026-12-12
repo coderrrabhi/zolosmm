@@ -73,16 +73,16 @@ export function AiGrowthEngine({ availablePlatforms, selectedPlatform, onPlatfor
   return (
     <div className="relative mb-6">
       {/* Ambient glow */}
-      <div className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-r from-emerald-200/40 via-emerald-200/30 to-emerald-200/40 blur-2xl" />
+      <div className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-r from-emerald-500/20/40 via-emerald-500/20/30 to-emerald-500/20/40 blur-2xl" />
 
-      <div className="rounded-3xl border border-slate-200/70 bg-white/90 backdrop-blur-xl p-4 sm:p-5 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.15)]">
+      <div className="rounded-3xl border border-border bg-card/90 backdrop-blur-xl p-4 sm:p-5 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.15)]">
         {/* Header */}
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex items-center justify-center w-9 h-9 rounded-full bg-emerald-100">
+            <div className="flex items-center justify-center w-9 h-9 rounded-full bg-emerald-500/15">
               <Zap className="w-4.5 h-4.5 text-emerald-500 fill-emerald-500" strokeWidth={2.5} />
             </div>
-            <span className="text-[13px] font-bold tracking-[0.14em] text-slate-900">
+            <span className="text-[13px] font-bold tracking-[0.14em] text-foreground">
               AI GROWTH ENGINE
             </span>
           </div>
@@ -93,7 +93,7 @@ export function AiGrowthEngine({ availablePlatforms, selectedPlatform, onPlatfor
         </div>
 
         {/* Prompt area */}
-        <div className="rounded-2xl border border-slate-200 bg-slate-50/60 focus-within:border-emerald-300 focus-within:bg-white focus-within:ring-4 focus-within:ring-emerald-100 transition-all">
+        <div className="rounded-2xl border border-border bg-secondary/60 focus-within:border-primary/60 focus-within:bg-card focus-within:ring-4 focus-within:ring-primary/15 transition-all">
           <textarea
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
@@ -103,7 +103,7 @@ export function AiGrowthEngine({ availablePlatforms, selectedPlatform, onPlatfor
             placeholder="Grow my Instagram reel with 10k views, 800 likes, 50 comments — natural pace"
             rows={3}
             maxLength={2000}
-            className="w-full resize-none bg-transparent px-4 py-3.5 text-[14px] text-slate-700 placeholder:text-slate-400 focus:outline-none"
+            className="w-full resize-none bg-transparent px-4 py-3.5 text-[14px] text-foreground placeholder:text-muted-foreground focus:outline-none"
           />
         </div>
 
@@ -115,7 +115,7 @@ export function AiGrowthEngine({ availablePlatforms, selectedPlatform, onPlatfor
                 key={s}
                 type="button"
                 onClick={() => setPrompt(s)}
-                className="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+                className="text-[11px] px-2.5 py-1 rounded-full bg-secondary text-muted-foreground hover:bg-primary/10 hover:text-primary transition-colors"
               >
                 {s.length > 45 ? s.slice(0, 45) + "…" : s}
               </button>
@@ -127,7 +127,7 @@ export function AiGrowthEngine({ availablePlatforms, selectedPlatform, onPlatfor
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <button
             type="button"
-            className="flex items-center justify-center w-9 h-9 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 transition-colors"
+            className="flex items-center justify-center w-9 h-9 rounded-full bg-secondary text-muted-foreground hover:bg-accent transition-colors"
             title="More platforms below"
           >
             <Plus className="w-4 h-4" />
@@ -144,8 +144,8 @@ export function AiGrowthEngine({ availablePlatforms, selectedPlatform, onPlatfor
                 className={cn(
                   "flex items-center gap-1.5 h-9 px-3 rounded-full border text-[13px] font-semibold transition-all",
                   active
-                    ? "border-emerald-400 bg-emerald-50 text-emerald-600 shadow-sm"
-                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                    ? "border-emerald-400 bg-emerald-500/10 text-emerald-600 shadow-sm"
+                    : "border-border bg-card text-foreground/85 hover:border-primary/40"
                 )}
               >
                 <Icon className="w-4 h-4" />
@@ -183,7 +183,7 @@ export function AiGrowthEngine({ availablePlatforms, selectedPlatform, onPlatfor
           </button>
         </div>
 
-        <div className="mt-2 text-[11px] text-slate-400 text-right">
+        <div className="mt-2 text-[11px] text-muted-foreground text-right">
           Tip: press ⌘/Ctrl + Enter to generate
         </div>
       </div>

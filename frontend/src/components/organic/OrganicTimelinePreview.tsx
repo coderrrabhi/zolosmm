@@ -264,7 +264,7 @@ export const OrganicTimelinePreview = forwardRef<HTMLDivElement, OrganicTimeline
                 <div className={cn(
                   "w-7 h-7 rounded-full flex items-center justify-center shrink-0 font-bold text-xs relative",
                   isFirst 
-                    ? 'bg-foreground text-background' 
+                    ? 'bg-primary text-primary-foreground' 
                     : run.patternBreaker 
                       ? 'bg-foreground/20 text-foreground border border-foreground/50'
                       : 'bg-secondary text-muted-foreground'
