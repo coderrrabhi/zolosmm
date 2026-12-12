@@ -76,14 +76,14 @@ export default function ApiAccess() {
         <DashboardLayout>
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pb-10">
                 {/* Header */}
-                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-950/80 via-zinc-900 to-zinc-950 border border-white/[0.07] p-6 sm:p-8">
+                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-500/15 via-card to-card border border-border p-6 sm:p-8">
                     <div className="relative z-10 flex items-start gap-4">
                         <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-900 flex items-center justify-center shadow-lg shrink-0">
-                            <Code2 className="h-7 w-7 text-white" />
+                            <Code2 className="h-7 w-7 text-foreground" />
                         </div>
                         <div>
-                            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">API Access</h1>
-                            <p className="text-sm text-zinc-400 mt-1 max-w-xl">
+                            <h1 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">API Access</h1>
+                            <p className="text-sm text-muted-foreground mt-1 max-w-xl">
                                 Apna API key generate karein aur ise apne panel mein use karein — same services, same rates.
                             </p>
                         </div>
@@ -92,21 +92,21 @@ export default function ApiAccess() {
                 </div>
 
                 {/* API Key Card */}
-                <div className="rounded-2xl bg-zinc-950 border border-white/[0.07] p-6 space-y-5">
+                <div className="rounded-2xl bg-card border border-border p-6 space-y-5">
                     <div className="flex items-center gap-2">
                         <Key className="h-4 w-4 text-emerald-400" />
-                        <h2 className="text-base font-semibold text-white">Your API Key</h2>
+                        <h2 className="text-base font-semibold text-foreground">Your API Key</h2>
                     </div>
 
                     {apiKey ? (
                         <div className="space-y-3">
-                            <div className="flex items-center gap-2 p-4 rounded-xl bg-zinc-900 border border-white/[0.05] group">
+                            <div className="flex items-center gap-2 p-4 rounded-xl bg-muted border border-border group">
                                 <code className="flex-1 text-[13px] font-mono text-emerald-300 truncate select-all">
                                     {showKey ? apiKey : maskedKey}
                                 </code>
                                 <button
                                     onClick={() => setShowKey(!showKey)}
-                                    className="shrink-0 text-zinc-500 hover:text-zinc-300 transition-colors p-1.5 rounded-lg hover:bg-white/5"
+                                    className="shrink-0 text-zinc-500 hover:text-zinc-300 transition-colors p-1.5 rounded-lg hover:bg-accent"
                                     title={showKey ? 'Hide key' : 'Show key'}
                                 >
                                     {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -130,7 +130,7 @@ export default function ApiAccess() {
                                 size="sm"
                                 onClick={handleGenerateKey}
                                 disabled={isGenerating}
-                                className="text-zinc-400 border-white/[0.07] hover:text-white hover:bg-white/5 hover:border-white/[0.12]"
+                                className="text-muted-foreground border-border hover:text-foreground hover:bg-accent hover:border-primary/40"
                             >
                                 {isGenerating ? (
                                     <RefreshCw className="h-3.5 w-3.5 mr-2 animate-spin" />
@@ -142,17 +142,17 @@ export default function ApiAccess() {
                         </div>
                     ) : (
                         <div className="text-center py-10 space-y-4">
-                            <div className="w-16 h-16 rounded-2xl bg-zinc-900 border border-white/[0.05] flex items-center justify-center mx-auto">
-                                <Key className="h-7 w-7 text-zinc-400" />
+                            <div className="w-16 h-16 rounded-2xl bg-muted border border-border flex items-center justify-center mx-auto">
+                                <Key className="h-7 w-7 text-muted-foreground" />
                             </div>
                             <div>
-                                <p className="text-white font-medium">Abhi tak koi API Key nahi hai</p>
+                                <p className="text-foreground font-medium">Abhi tak koi API Key nahi hai</p>
                                 <p className="text-sm text-zinc-500 mt-1">Neeche button se generate karein</p>
                             </div>
                             <Button
                                 onClick={handleGenerateKey}
                                 disabled={isGenerating}
-                                className="bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/20"
+                                className="bg-emerald-600 hover:bg-emerald-700 text-foreground shadow-lg shadow-emerald-600/20"
                             >
                                 {isGenerating ? (
                                     <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
@@ -166,12 +166,12 @@ export default function ApiAccess() {
                 </div>
 
                 {/* API Base URL */}
-                <div className="rounded-2xl bg-zinc-950 border border-white/[0.07] p-6 space-y-4">
+                <div className="rounded-2xl bg-card border border-border p-6 space-y-4">
                     <div className="flex items-center gap-2">
                         <Globe className="h-4 w-4 text-teal-400" />
-                        <h2 className="text-base font-semibold text-white">API Base URL</h2>
+                        <h2 className="text-base font-semibold text-foreground">API Base URL</h2>
                     </div>
-                    <div className="flex items-center gap-2 p-4 rounded-xl bg-zinc-900 border border-white/[0.05]">
+                    <div className="flex items-center gap-2 p-4 rounded-xl bg-muted border border-border">
                         <code className="flex-1 text-[13px] font-mono text-teal-300 break-all">{API_BASE}</code>
                         <button
                             onClick={() => handleCopy(API_BASE)}
@@ -183,10 +183,10 @@ export default function ApiAccess() {
                 </div>
 
                 {/* API Documentation */}
-                <div className="rounded-2xl bg-zinc-950 border border-white/[0.07] p-6 space-y-6">
+                <div className="rounded-2xl bg-card border border-border p-6 space-y-6">
                     <div className="flex items-center gap-2">
                         <ListOrdered className="h-4 w-4 text-emerald-400" />
-                        <h2 className="text-base font-semibold text-white">API Endpoints</h2>
+                        <h2 className="text-base font-semibold text-foreground">API Endpoints</h2>
                     </div>
 
                     {/* Notice */}
@@ -289,33 +289,33 @@ function EndpointCard({
     const [tab, setTab] = useState<'request' | 'response'>('request');
 
     return (
-        <div className="rounded-xl border border-white/[0.06] overflow-hidden">
+        <div className="rounded-xl border border-border overflow-hidden">
             {/* Header */}
-            <div className="flex items-center gap-3 px-4 py-3 bg-zinc-900/60">
+            <div className="flex items-center gap-3 px-4 py-3 bg-muted">
                 <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-white/[0.04]">
                     {icon}
                 </div>
                 <div className="flex-1 min-w-0">
-                    <p className="text-[13px] font-semibold text-white">{label}</p>
+                    <p className="text-[13px] font-semibold text-foreground">{label}</p>
                     <p className="text-[11px] text-zinc-500">{description}</p>
                 </div>
-                <span className="text-[10px] font-mono bg-zinc-800 text-zinc-400 px-2 py-1 rounded-md border border-white/[0.05]">
+                <span className="text-[10px] font-mono bg-secondary text-muted-foreground px-2 py-1 rounded-md border border-border">
                     action: "{action}"
                 </span>
             </div>
 
             {/* Tabs */}
-            <div className="flex border-b border-white/[0.05] bg-zinc-950">
+            <div className="flex border-b border-border bg-zinc-950">
                 <button
                     onClick={() => setTab('request')}
-                    className={`flex-1 py-2 text-[12px] font-medium transition-colors ${tab === 'request' ? 'text-white border-b-2 border-emerald-500 bg-emerald-500/5' : 'text-zinc-400 hover:text-zinc-400'
+                    className={`flex-1 py-2 text-[12px] font-medium transition-colors ${tab === 'request' ? 'text-foreground border-b-2 border-emerald-500 bg-emerald-500/5' : 'text-muted-foreground hover:text-muted-foreground'
                         }`}
                 >
                     Request
                 </button>
                 <button
                     onClick={() => setTab('response')}
-                    className={`flex-1 py-2 text-[12px] font-medium transition-colors ${tab === 'response' ? 'text-white border-b-2 border-emerald-500 bg-emerald-500/5' : 'text-zinc-400 hover:text-zinc-400'
+                    className={`flex-1 py-2 text-[12px] font-medium transition-colors ${tab === 'response' ? 'text-foreground border-b-2 border-emerald-500 bg-emerald-500/5' : 'text-muted-foreground hover:text-muted-foreground'
                         }`}
                 >
                     Response
@@ -330,7 +330,7 @@ function EndpointCard({
                 {tab === 'request' && (
                     <button
                         onClick={onCopyRequest}
-                        className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity text-zinc-400 hover:text-zinc-300 p-1.5 rounded-lg hover:bg-white/5"
+                        className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-zinc-300 p-1.5 rounded-lg hover:bg-accent"
                     >
                         <Copy className="h-3.5 w-3.5" />
                     </button>

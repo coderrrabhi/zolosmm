@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sidebar } from './Sidebar';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 type NavIconKind = 'single' | 'history' | 'new' | 'wallet' | 'settings';
 const items: { to: string; label: string; icon: NavIconKind }[] = [
@@ -69,14 +70,14 @@ export function MobileBottomNav() {
     <>
       <header className="fixed top-0 left-0 right-0 z-40 lg:hidden">
         <div className="member-mobile-header flex items-center justify-between h-14 px-4"
-          style={{ background: 'rgba(10,10,15,.92)', backdropFilter: 'blur(14px)', borderBottom: '1px solid hsl(var(--member-line))', boxShadow: '0 6px 20px hsl(var(--member-green) / 0.08)' }}>
+          style={{ background: 'hsl(var(--member-paper) / 0.92)', backdropFilter: 'blur(14px)', borderBottom: '1px solid hsl(var(--member-line))', boxShadow: '0 6px 20px hsl(var(--member-green) / 0.08)' }}>
           <Button variant="ghost" size="icon" onClick={() => setSidebarOpen(true)} aria-label="Open navigation menu" className="flex items-center justify-center w-11 h-11 rounded-lg" style={{ border: '1px solid hsl(var(--member-line))', background: 'hsl(var(--member-green) / 0.1)' }}>
             <Menu className="w-4 h-4" style={{ color: 'hsl(var(--member-green-deep))' }} />
           </Button>
           <div className="flex items-center">
             <img src="/zolo-logo.png" alt="ZoloSMM" className="h-8 w-auto object-contain" />
           </div>
-          <div className="w-9" />
+          <ThemeToggle />
         </div>
       </header>
 

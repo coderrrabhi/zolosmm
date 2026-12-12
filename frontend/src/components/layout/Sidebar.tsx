@@ -3,6 +3,7 @@ import { LayoutDashboard, Wallet, Settings, LifeBuoy, Shield, LogOut, Rocket, Sp
 import { useAuth } from '@/hooks/useAuth';
 import { useCurrency } from '@/hooks/useCurrency';
 import { cn } from '@/lib/utils';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { isAdsOrderSection } from '@/lib/platform-options';
 
 interface SidebarProps { onClose?: () => void; }
@@ -42,7 +43,7 @@ export function Sidebar({ onClose }: SidebarProps) {
               <img src="/zolo-logo.png" alt="ZoloSMM logo" className="w-full h-full object-cover" />
             </span>
           <span className="min-w-0">
-            <span className="block text-[17px] font-extrabold tracking-tight leading-none" style={{ color: '#F4F4F5' }}>
+            <span className="block text-[17px] font-extrabold tracking-tight leading-none" style={{ color: 'hsl(var(--member-ink))' }}>
               Zolo<span style={{ color: 'hsl(var(--member-green))' }}>SMM</span>
             </span>
             <span className="flex items-center gap-1.5 mt-1">
@@ -54,7 +55,7 @@ export function Sidebar({ onClose }: SidebarProps) {
           </span>
         </Link>
         <button onClick={onClose} aria-label="Close navigation menu"
-          className="w-8 h-8 flex items-center justify-center rounded-lg shrink-0 lg:hidden" style={{ color: '#9CA3AF' }}>
+          className="w-8 h-8 flex items-center justify-center rounded-lg shrink-0 lg:hidden" style={{ color: 'hsl(var(--muted-foreground))' }}>
           <X className="w-4 h-4" />
         </button>
       </div>
@@ -65,26 +66,26 @@ export function Sidebar({ onClose }: SidebarProps) {
           {/* User card */}
           <div className="rounded-lg px-4 py-3.5 flex items-center gap-3"
             style={{
-              background: 'hsl(var(--member-green) / 0.09)',
-              border: '1px solid hsl(var(--member-green) / 0.16)',
+              background: 'hsl(var(--member-green) / 0.16)',
+              border: '1.5px solid hsl(var(--member-green) / 0.5)',
             }}>
             <div className="w-9 h-9 rounded-full flex items-center justify-center text-[14px] font-extrabold text-primary-foreground shrink-0"
-              style={{ background: GRADIENT, boxShadow: '0 8px 16px -8px hsl(var(--member-green) / 0.55)' }}>
+              style={{ background: GRADIENT, color: '#0A0A0F', boxShadow: '0 8px 16px -8px hsl(var(--member-green) / 0.55)' }}>
               {profile.full_name?.[0]?.toUpperCase() || profile.email?.[0]?.toUpperCase() || 'U'}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[14px] font-bold truncate leading-tight" style={{ color: '#F4F4F5' }}>
+              <p className="text-[14px] font-bold truncate leading-tight" style={{ color: 'hsl(var(--member-ink))' }}>
                 {profile.full_name || 'User'}
               </p>
-              <p className="text-[11px] truncate mt-0.5" style={{ color: '#9CA3AF' }}>{profile.email}</p>
+              <p className="text-[11px] truncate mt-0.5" style={{ color: 'hsl(var(--muted-foreground))' }}>{profile.email}</p>
             </div>
           </div>
 
           {/* Wallet card */}
           <div className="rounded-lg px-4 pt-3.5 pb-4"
             style={{
-              background: 'hsl(var(--member-green) / 0.09)',
-              border: '1px solid hsl(var(--member-green) / 0.16)',
+              background: 'hsl(var(--member-green) / 0.16)',
+              border: '1.5px solid hsl(var(--member-green) / 0.5)',
             }}>
             <div className="flex items-center justify-between mb-1.5">
               <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em]" style={{ color: 'hsl(var(--member-green-deep))' }}>
@@ -92,17 +93,17 @@ export function Sidebar({ onClose }: SidebarProps) {
                 Wallet Balance
               </p>
               <span className="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-white/5"
-                style={{ color: 'hsl(var(--member-green-deep))', border: '1px solid hsl(var(--member-green) / 0.2)' }}>
+                style={{ color: 'hsl(var(--member-green-deep))', border: '1.5px solid hsl(var(--member-green) / 0.55)' }}>
                 {currency}
               </span>
             </div>
             <p className="text-[22px] font-extrabold leading-none tracking-tight truncate mb-3.5"
-              style={{ color: '#F4F4F5' }}>
+              style={{ color: 'hsl(var(--member-ink))' }}>
               {formatPrice(wallet?.balance || 0)}
             </p>
             <Link to="/wallet" onClick={onClose}
               className="flex items-center justify-center gap-2 w-full h-11 rounded-full text-[13.5px] font-bold text-primary-foreground transition-all active:scale-[.98]"
-              style={{ background: GRADIENT, boxShadow: '0 10px 22px -8px hsl(var(--member-green) / 0.55)' }}>
+              style={{ background: GRADIENT, color: '#0A0A0F', boxShadow: '0 10px 22px -8px hsl(var(--member-green) / 0.55)' }}>
               <Wallet className="w-4 h-4" />
               <span className="tracking-wide">Add Funds</span>
             </Link>
@@ -112,7 +113,7 @@ export function Sidebar({ onClose }: SidebarProps) {
 
       {/* Nav */}
       <nav className="flex-1 overflow-y-auto px-3 pb-3 scrollbar-thin">
-        <p className="px-3 mb-2.5 text-[10px] font-extrabold uppercase tracking-[0.22em]" style={{ color: 'hsl(var(--member-green) / 0.7)' }}>Menu</p>
+        <p className="px-3 mb-2.5 text-[11px] font-extrabold uppercase tracking-[0.22em]" style={{ color: 'hsl(var(--member-green-deep))' }}>Menu</p>
         {userNavItems.map((item) => {
           const currentFull = location.pathname + location.search;
           const isMassLink = item.path.includes('mode=mass');
@@ -134,8 +135,8 @@ export function Sidebar({ onClose }: SidebarProps) {
                 !isActive && 'hover:translate-x-0.5'
               )}
               style={{
-                background: isActive ? GRADIENT : '#15151D',
-                color: isActive ? '#0A0A0F' : '#D4D4D8',
+                background: isActive ? GRADIENT : 'hsl(var(--member-paper))',
+                color: isActive ? '#0A0A0F' : 'hsl(var(--member-ink))',
                 border: isActive ? '1px solid transparent' : '1px solid hsl(var(--member-line))',
                 boxShadow: isActive
                   ? '0 10px 20px -8px hsl(var(--member-green) / 0.45)'
@@ -147,7 +148,7 @@ export function Sidebar({ onClose }: SidebarProps) {
               <item.icon className="w-[18px] h-[18px]" style={{ color: isActive ? '#0A0A0F' : 'hsl(var(--member-green))' }} />
               <span className="flex-1">{item.label}</span>
               {(item as any).highlight && !isActive && (
-                 <span className="text-[8px] px-1.5 py-0.5 rounded-full font-bold text-primary-foreground" style={{ background: GRADIENT }}>HOT</span>
+                 <span className="text-[8px] px-1.5 py-0.5 rounded-full font-bold text-primary-foreground" style={{ background: GRADIENT, color: '#0A0A0F' }}>HOT</span>
               )}
             </Link>
           );
@@ -156,15 +157,15 @@ export function Sidebar({ onClose }: SidebarProps) {
         {isAdmin && (
           <>
             <div className="my-3 mx-3" style={{ borderTop: '1px solid hsl(var(--member-line))' }} />
-            <p className="px-3 mb-2 text-[9px] font-bold uppercase tracking-[0.18em]" style={{ color: '#9CA3AF' }}>Admin</p>
+            <p className="px-3 mb-2 text-[9px] font-bold uppercase tracking-[0.18em]" style={{ color: 'hsl(var(--muted-foreground))' }}>Admin</p>
             {adminNavItems.map((item) => {
               const isActive = location.pathname.startsWith(item.path);
               return (
                 <Link key={item.path} to={item.path} onClick={onClose}
                   className="flex items-center gap-3 px-4 py-3 rounded-lg text-[13.5px] mb-2 transition-all duration-150 active:scale-[.98]"
                   style={{
-                    background: isActive ? GRADIENT : '#15151D',
-                    color: isActive ? '#0A0A0F' : '#D4D4D8',
+                    background: isActive ? GRADIENT : 'hsl(var(--member-paper))',
+                    color: isActive ? '#0A0A0F' : 'hsl(var(--member-ink))',
                     border: isActive ? '1px solid transparent' : '1px solid hsl(var(--member-line))',
                     boxShadow: isActive ? '0 10px 20px -8px hsl(var(--member-green) / 0.45)' : '0 2px 8px -4px rgba(0,0,0,.4)',
                     fontWeight: isActive ? 800 : 600,
@@ -182,17 +183,26 @@ export function Sidebar({ onClose }: SidebarProps) {
 
       {/* Currency selector removed — pricing is INR-only now */}
 
+      {/* Theme switch */}
+      <div className="px-3 pb-2">
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg"
+          style={{ background: 'hsl(var(--member-paper))', border: '1px solid hsl(var(--member-line))' }}>
+          <span className="text-[13px] font-bold" style={{ color: 'hsl(var(--member-ink))' }}>Theme</span>
+          <ThemeToggle withLabel />
+        </div>
+      </div>
+
       {/* Telegram card */}
       <div className="px-3 pb-2">
         <a href="https://t.me/Zolosmm" target="_blank" rel="noopener noreferrer"
           className="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-150 hover:translate-x-0.5"
-          style={{ background: '#15151D', border: '1px solid hsl(var(--member-line))', boxShadow: '0 2px 8px -4px rgba(0,0,0,.4)' }}>
+          style={{ background: 'hsl(var(--member-paper))', border: '1px solid hsl(var(--member-line))', boxShadow: '0 2px 8px -4px rgba(0,0,0,.18)' }}>
           <span className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: GRADIENT }}>
             <Send className="w-4 h-4" style={{ color: '#0A0A0F' }} />
           </span>
           <span className="min-w-0">
-            <span className="block text-[13px] font-bold leading-tight" style={{ color: '#F4F4F5' }}>Join @Zolosmm channel</span>
-            <span className="block text-[11px] mt-0.5" style={{ color: '#9CA3AF' }}>Updates & offers</span>
+            <span className="block text-[13px] font-bold leading-tight" style={{ color: 'hsl(var(--member-ink))' }}>Join @Zolosmm channel</span>
+            <span className="block text-[11px] mt-0.5" style={{ color: 'hsl(var(--muted-foreground))' }}>Updates & offers</span>
           </span>
         </a>
       </div>
@@ -200,7 +210,7 @@ export function Sidebar({ onClose }: SidebarProps) {
       {/* Sign out */}
       <div className="p-3">
         <button onClick={() => signOut()} className="w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-lg text-[13.5px] font-bold transition-all active:scale-[.98] hover:bg-red-500/10"
-          style={{ color: '#EF4444', background: '#15151D', border: '1px solid rgba(239,68,68,.3)', boxShadow: '0 2px 8px -4px rgba(0,0,0,.4)' }}>
+          style={{ color: '#EF4444', background: 'hsl(var(--member-paper))', border: '1px solid rgba(239,68,68,.3)', boxShadow: '0 2px 8px -4px rgba(0,0,0,.18)' }}>
           <LogOut className="w-4 h-4" />
           <span>Sign out</span>
         </button>

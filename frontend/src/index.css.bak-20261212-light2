@@ -1,0 +1,423 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide number input spinners globally */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+@layer base {
+  :root {
+    /* Light theme: soft paper + deep lime-green accents. */
+    --background: 240 24% 97%;
+    --foreground: 240 18% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 18% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 18% 12%;
+
+    --primary: 84 80% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 16% 93%;
+    --secondary-foreground: 240 16% 16%;
+
+    --muted: 240 16% 94%;
+    --muted-foreground: 220 10% 40%;
+
+    --accent: 84 55% 91%;
+    --accent-foreground: 84 70% 20%;
+
+    --success: 158 64% 32%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 95% 42%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 354 75% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 14% 88%;
+    --input: 240 12% 80%;
+    --ring: 84 80% 35%;
+
+    --radius: 0.5rem;
+
+    /* bold brand extras (deepened for contrast on white) */
+    --electric: 84 85% 32%;
+    --hot: 84 90% 30%;
+    --sun: 70 90% 32%;
+    --mint: 150 70% 32%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(84 100% 55%), hsl(84 100% 42%));
+    --gradient-hot: linear-gradient(135deg, hsl(84 100% 50%), hsl(84 100% 42%));
+    --gradient-sun: linear-gradient(135deg, hsl(70 100% 55%), hsl(84 100% 45%));
+
+    --shadow-soft: 0 6px 24px hsl(240 20% 20% / 0.10);
+    --shadow-bold: 0 18px 40px -12px hsl(84 90% 40% / 0.35);
+    --shadow-glow: 0 0 36px hsl(84 100% 45% / 0.22);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 240 18% 12%;
+    --sidebar-primary: 84 80% 30%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 16% 94%;
+    --sidebar-accent-foreground: 240 16% 16%;
+    --sidebar-border: 240 14% 88%;
+    --sidebar-ring: 84 80% 35%;
+  }
+
+  .dark {
+    /* Dark theme matching the landing page: near-black + lime. */
+    --background: 240 20% 5%;
+    --foreground: 240 5% 96%;
+
+    --card: 240 15% 10%;
+    --card-foreground: 240 5% 96%;
+
+    --popover: 240 15% 12%;
+    --popover-foreground: 240 5% 96%;
+
+    --primary: 84 100% 50%;
+    --primary-foreground: 240 20% 5%;
+
+    --secondary: 240 14% 14%;
+    --secondary-foreground: 240 5% 96%;
+
+    --muted: 240 13% 13%;
+    --muted-foreground: 218 11% 65%;
+
+    --accent: 240 14% 16%;
+    --accent-foreground: 240 5% 96%;
+
+    --success: 158 64% 42%;
+    --success-foreground: 240 20% 5%;
+
+    --warning: 44 100% 58%;
+    --warning-foreground: 232 65% 11%;
+
+    --destructive: 354 90% 62%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 12% 18%;
+    --input: 240 12% 20%;
+    --ring: 84 100% 50%;
+
+    --radius: 0.5rem;
+
+    /* bold brand extras */
+    --electric: 84 100% 50%;
+    --hot: 84 100% 45%;
+    --sun: 70 100% 55%;
+    --mint: 150 80% 45%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(84 100% 55%), hsl(84 100% 42%));
+    --gradient-hot: linear-gradient(135deg, hsl(84 100% 50%), hsl(84 100% 42%));
+    --gradient-sun: linear-gradient(135deg, hsl(70 100% 55%), hsl(84 100% 45%));
+
+    --shadow-soft: 0 6px 24px hsl(0 0% 0% / 0.45);
+    --shadow-bold: 0 18px 40px -12px hsl(84 100% 50% / 0.35);
+    --shadow-glow: 0 0 36px hsl(84 100% 50% / 0.25);
+
+    --sidebar-background: 240 18% 7%;
+    --sidebar-foreground: 240 5% 96%;
+    --sidebar-primary: 84 100% 50%;
+    --sidebar-primary-foreground: 240 20% 5%;
+    --sidebar-accent: 240 14% 14%;
+    --sidebar-accent-foreground: 240 5% 96%;
+    --sidebar-border: 240 12% 18%;
+    --sidebar-ring: 84 100% 50%;
+  }
+}
+
+
+html {
+  font-size: 16px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1.02;
+    color: hsl(var(--foreground));
+    text-shadow: none;
+  }
+
+  h1 { font-weight: 800; letter-spacing: 0; }
+
+  label, .label {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    @apply text-muted-foreground text-[11px];
+  }
+
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+
+}
+
+@layer components {
+
+  .glass-card {
+    @apply relative overflow-hidden rounded-[1.25rem] border-2 bg-card;
+    border-color: hsl(var(--foreground) / 0.08);
+    box-shadow: 0 10px 28px -14px hsl(var(--electric) / 0.35);
+  }
+
+  .three-d-card {
+    @apply glass-card;
+  }
+
+  .glass-premium {
+    @apply glass-card;
+  }
+
+  .glass-panel {
+    @apply rounded-[1.25rem] bg-card border-2;
+    border-color: hsl(var(--foreground) / 0.08);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent font-extrabold;
+    background-image: linear-gradient(120deg, hsl(var(--electric)), hsl(var(--hot)) 55%, hsl(var(--sun)));
+  }
+
+  /* ════ BOLD BLOCKS ════ */
+  .block-electric {
+    @apply relative overflow-hidden;
+    color: hsl(240 20% 5%);
+    background: var(--gradient-hero);
+  }
+
+  .block-hot {
+    @apply relative overflow-hidden;
+    color: hsl(240 20% 5%);
+    background: var(--gradient-hot);
+  }
+
+  .block-sun {
+    @apply relative overflow-hidden;
+    background: var(--gradient-sun);
+    color: hsl(var(--foreground));
+  }
+
+  .stat-huge {
+    @apply font-extrabold leading-none tracking-tighter text-5xl md:text-7xl;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.18em];
+  }
+
+  /* ════ BUTTONS ════ */
+  .btn-3d {
+    @apply relative overflow-hidden font-extrabold rounded-full flex items-center justify-center transition-all duration-200;
+    color: hsl(240 20% 5%);
+    background: var(--gradient-hero);
+    box-shadow: var(--shadow-bold);
+  }
+
+  .btn-3d:hover {
+    transform: translateY(-2px);
+    background: var(--gradient-hot);
+    box-shadow: 0 22px 46px -14px hsl(var(--hot) / 0.5);
+  }
+
+  .btn-3d:active {
+    transform: translateY(0);
+  }
+
+
+  .btn-glass {
+    @apply relative overflow-hidden font-extrabold rounded-full bg-secondary text-foreground border-2 border-foreground/10 transition-all duration-200;
+  }
+
+  .btn-glass:hover {
+    @apply bg-muted border-primary/40;
+  }
+
+  /* ════ NAVIGATION ════ */
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-full text-muted-foreground font-bold transition-colors;
+  }
+
+  .nav-link-active {
+    @apply text-primary-foreground bg-primary border-2 border-primary;
+  }
+
+
+  /* ════ INPUTS ════ */
+  .input-3d {
+    @apply bg-secondary border-border rounded-xl font-medium transition-all text-foreground;
+  }
+
+  .input-3d:focus {
+    @apply border-primary ring-2 ring-primary/20 outline-none;
+  }
+
+  .glow-neon {
+    box-shadow: 0 0 16px hsl(var(--primary) / 0.18);
+  }
+
+
+  /* Chrome autofill fix */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 100px hsl(var(--card)) inset !important;
+    -webkit-text-fill-color: hsl(var(--foreground)) !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary) / 0.15) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.2);
+    border-radius: 10px;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite !important;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---- theme switch (landing navbar + panel sidebar/header) ---- */
+.zolo-theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid hsl(var(--border)); background: hsl(var(--card));
+  color: hsl(var(--foreground)); font: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer; flex: none;
+  transition: transform .16s ease, border-color .16s ease, background .16s ease, color .16s ease;
+}
+.zolo-theme-toggle:hover { transform: translateY(-1px); border-color: hsl(var(--primary) / 0.55); color: hsl(var(--primary)); }
+.zolo-theme-toggle:focus-visible { outline: 3px solid hsl(var(--ring) / 0.45); outline-offset: 2px; }
+.zolo-theme-toggle-icon { display: grid; place-items: center; line-height: 0; }
+
+/* ==== BOLD / CLEAR polish (2026-12-12) ==== */
+/* Light: deeper page bg so white cards pop, stronger borders/text */
+:root:not(.dark) {
+  --background: 222 32% 92%;
+  --foreground: 222 47% 11%;
+  --card-foreground: 222 47% 11%;
+  --popover-foreground: 222 47% 11%;
+  --secondary: 220 26% 89%;
+  --secondary-foreground: 222 40% 16%;
+  --muted: 220 26% 90%;
+  --muted-foreground: 215 28% 30%;
+  --accent: 84 70% 86%;
+  --accent-foreground: 84 75% 18%;
+  --border: 215 26% 76%;
+  --input: 215 24% 68%;
+  --sidebar-foreground: 222 47% 11%;
+  --sidebar-accent: 220 26% 90%;
+  --sidebar-accent-foreground: 222 40% 14%;
+  --sidebar-border: 215 26% 76%;
+  --shadow-soft: 0 10px 30px -10px hsl(222 40% 25% / 0.28);
+}
+body { font-weight: 500; }
+label, .label { font-weight: 800; font-size: 12px; letter-spacing: 0.06em; }
+:root:not(.dark) label, :root:not(.dark) .label { color: hsl(222 38% 20%); }
+.dark label, .dark .label { color: hsl(220 15% 78%); }
+
+/* Cards: definite border + shadow in light */
+:root:not(.dark) .glass-card, :root:not(.dark) .glass-panel,
+:root:not(.dark) .three-d-card, :root:not(.dark) .glass-premium {
+  border: 1.5px solid hsl(215 26% 78%);
+  box-shadow: 0 14px 34px -14px hsl(222 40% 25% / 0.30);
+}
+.dark .glass-card, .dark .glass-panel { border-color: hsl(240 12% 24%); }
+
+/* Inputs/selects/textarea: white (light) / dark surface, strong border, bold text */
+:where(input, select, textarea) { font-weight: 600; color: hsl(var(--foreground)); }
+:root:not(.dark) :where(input, select, textarea) {
+  background-color: #ffffff;
+  border-color: hsl(215 24% 68%);
+}
+:where(input, select, textarea)::placeholder { color: hsl(var(--muted-foreground)); font-weight: 500; opacity: 1; }
+:where(input, select, textarea):focus-visible {
+  outline: none;
+  border-color: hsl(var(--ring));
+  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.30);
+}
+/* Autofill must match the field background (no white box) */
+:root:not(.dark) input:-webkit-autofill,
+:root:not(.dark) input:-webkit-autofill:hover,
+:root:not(.dark) input:-webkit-autofill:focus,
+:root:not(.dark) input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 100px #ffffff inset !important;
+  -webkit-text-fill-color: hsl(222 47% 11%) !important;
+  caret-color: hsl(222 47% 11%);
+  font-weight: 600;
+}
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus,
+.dark input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 100px hsl(240 15% 12%) inset !important;
+  -webkit-text-fill-color: hsl(240 5% 96%) !important;
+  caret-color: hsl(240 5% 96%);
+}
+
+/* Buttons/badges boldness */
+button, [role="button"] { font-weight: 700; }
+.zolo-theme-toggle { border-width: 1.5px; font-weight: 800; }
+:root:not(.dark) .zolo-theme-toggle { border-color: hsl(215 26% 72%); box-shadow: 0 6px 18px -8px hsl(222 40% 25% / 0.35); }
+
+/* Tables: clear header + separators */
+:root:not(.dark) table thead th { background: hsl(220 28% 90%); color: hsl(222 40% 16%); font-weight: 800; }
+:root:not(.dark) table :is(th, td) { border-color: hsl(215 26% 80%); }
+table th { font-weight: 800; }

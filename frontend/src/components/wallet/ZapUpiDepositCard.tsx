@@ -160,7 +160,7 @@ export function ChipRow({
             style={{
               background: active ? accent : '#1A1A24',
               color: active ? '#0A0A0F' : '#A1A1AA',
-              border: `1px solid ${active ? accent : 'rgba(255,255,255,.12)'}`,
+              border: `1px solid ${active ? accent : 'hsl(var(--border))'}`,
             }}
           >
             ₹{v >= 1000 ? `${v / 1000}k` : v}

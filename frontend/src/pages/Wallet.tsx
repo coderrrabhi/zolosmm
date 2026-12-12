@@ -322,7 +322,7 @@ export default function Wallet() {
       case 'deposit': return 'rgba(16,185,129,.1)';
       case 'order': return 'rgba(239,68,68,.1)';
       case 'refund': return 'rgba(22, 163, 74,.1)';
-      default: return 'rgba(255,255,255,.06)';
+      default: return 'hsl(var(--foreground) / 0.06)';
     }
   };
 

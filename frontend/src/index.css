@@ -18,6 +18,68 @@ input[type="number"] {
 
 @layer base {
   :root {
+    /* Light theme: soft paper + deep lime-green accents. */
+    --background: 240 24% 97%;
+    --foreground: 240 18% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 18% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 18% 12%;
+
+    --primary: 84 80% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 16% 93%;
+    --secondary-foreground: 240 16% 16%;
+
+    --muted: 240 16% 94%;
+    --muted-foreground: 220 10% 40%;
+
+    --accent: 84 55% 91%;
+    --accent-foreground: 84 70% 20%;
+
+    --success: 158 64% 32%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 95% 42%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 354 75% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 14% 88%;
+    --input: 240 12% 80%;
+    --ring: 84 80% 35%;
+
+    --radius: 0.5rem;
+
+    /* bold brand extras (deepened for contrast on white) */
+    --electric: 84 85% 32%;
+    --hot: 84 90% 30%;
+    --sun: 70 90% 32%;
+    --mint: 150 70% 32%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(84 100% 55%), hsl(84 100% 42%));
+    --gradient-hot: linear-gradient(135deg, hsl(84 100% 50%), hsl(84 100% 42%));
+    --gradient-sun: linear-gradient(135deg, hsl(70 100% 55%), hsl(84 100% 45%));
+
+    --shadow-soft: 0 6px 24px hsl(240 20% 20% / 0.10);
+    --shadow-bold: 0 18px 40px -12px hsl(84 90% 40% / 0.35);
+    --shadow-glow: 0 0 36px hsl(84 100% 45% / 0.22);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 240 18% 12%;
+    --sidebar-primary: 84 80% 30%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 16% 94%;
+    --sidebar-accent-foreground: 240 16% 16%;
+    --sidebar-border: 240 14% 88%;
+    --sidebar-ring: 84 80% 35%;
+  }
+
+  .dark {
     /* Dark theme matching the landing page: near-black + lime. */
     --background: 240 20% 5%;
     --foreground: 240 5% 96%;
@@ -155,12 +217,14 @@ html {
 
   /* ════ BOLD BLOCKS ════ */
   .block-electric {
-    @apply relative overflow-hidden text-primary-foreground;
+    @apply relative overflow-hidden;
+    color: hsl(240 20% 5%);
     background: var(--gradient-hero);
   }
 
   .block-hot {
-    @apply relative overflow-hidden text-primary-foreground;
+    @apply relative overflow-hidden;
+    color: hsl(240 20% 5%);
     background: var(--gradient-hot);
   }
 
@@ -181,7 +245,8 @@ html {
 
   /* ════ BUTTONS ════ */
   .btn-3d {
-    @apply relative overflow-hidden font-extrabold rounded-full flex items-center justify-center transition-all duration-200 text-primary-foreground;
+    @apply relative overflow-hidden font-extrabold rounded-full flex items-center justify-center transition-all duration-200;
+    color: hsl(240 20% 5%);
     background: var(--gradient-hero);
     box-shadow: var(--shadow-bold);
   }
@@ -234,8 +299,8 @@ html {
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus,
   input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 100px hsl(240 15% 12%) inset !important;
-    -webkit-text-fill-color: hsl(240 5% 96%) !important;
+    -webkit-box-shadow: 0 0 0 100px hsl(var(--card)) inset !important;
+    -webkit-text-fill-color: hsl(var(--foreground)) !important;
     transition: background-color 5000s ease-in-out 0s;
   }
 }
@@ -268,3 +333,145 @@ html {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+
+/* ---- theme switch (landing navbar + panel sidebar/header) ---- */
+.zolo-theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid hsl(var(--border)); background: hsl(var(--card));
+  color: hsl(var(--foreground)); font: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer; flex: none;
+  transition: transform .16s ease, border-color .16s ease, background .16s ease, color .16s ease;
+}
+.zolo-theme-toggle:hover { transform: translateY(-1px); border-color: hsl(var(--primary) / 0.55); color: hsl(var(--primary)); }
+.zolo-theme-toggle:focus-visible { outline: 3px solid hsl(var(--ring) / 0.45); outline-offset: 2px; }
+.zolo-theme-toggle-icon { display: grid; place-items: center; line-height: 0; }
+
+/* ==== BOLD / CLEAR polish (2026-12-12) ==== */
+/* Light: deeper page bg so white cards pop, stronger borders/text */
+:root:not(.dark) {
+  --background: 222 32% 92%;
+  --foreground: 222 47% 11%;
+  --card-foreground: 222 47% 11%;
+  --popover-foreground: 222 47% 11%;
+  --secondary: 220 26% 89%;
+  --secondary-foreground: 222 40% 16%;
+  --muted: 220 26% 90%;
+  --muted-foreground: 215 28% 30%;
+  --accent: 84 70% 86%;
+  --accent-foreground: 84 75% 18%;
+  --border: 215 26% 76%;
+  --input: 215 24% 68%;
+  --sidebar-foreground: 222 47% 11%;
+  --sidebar-accent: 220 26% 90%;
+  --sidebar-accent-foreground: 222 40% 14%;
+  --sidebar-border: 215 26% 76%;
+  --shadow-soft: 0 10px 30px -10px hsl(222 40% 25% / 0.28);
+}
+body { font-weight: 500; }
+label, .label { font-weight: 800; font-size: 12px; letter-spacing: 0.06em; }
+:root:not(.dark) label, :root:not(.dark) .label { color: hsl(222 38% 20%); }
+.dark label, .dark .label { color: hsl(220 15% 78%); }
+
+/* Cards: definite border + shadow in light */
+:root:not(.dark) .glass-card, :root:not(.dark) .glass-panel,
+:root:not(.dark) .three-d-card, :root:not(.dark) .glass-premium {
+  border: 1.5px solid hsl(215 26% 78%);
+  box-shadow: 0 14px 34px -14px hsl(222 40% 25% / 0.30);
+}
+.dark .glass-card, .dark .glass-panel { border-color: hsl(240 12% 24%); }
+
+/* Inputs/selects/textarea: white (light) / dark surface, strong border, bold text */
+:where(input, select, textarea) { font-weight: 600; color: hsl(var(--foreground)); }
+:root:not(.dark) :where(input, select, textarea) {
+  background-color: #ffffff;
+  border-color: hsl(215 24% 68%);
+}
+:where(input, select, textarea)::placeholder { color: hsl(var(--muted-foreground)); font-weight: 500; opacity: 1; }
+:where(input, select, textarea):focus-visible {
+  outline: none;
+  border-color: hsl(var(--ring));
+  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.30);
+}
+/* Autofill must match the field background (no white box) */
+:root:not(.dark) input:-webkit-autofill,
+:root:not(.dark) input:-webkit-autofill:hover,
+:root:not(.dark) input:-webkit-autofill:focus,
+:root:not(.dark) input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 100px #ffffff inset !important;
+  -webkit-text-fill-color: hsl(222 47% 11%) !important;
+  caret-color: hsl(222 47% 11%);
+  font-weight: 600;
+}
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus,
+.dark input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 100px hsl(240 15% 12%) inset !important;
+  -webkit-text-fill-color: hsl(240 5% 96%) !important;
+  caret-color: hsl(240 5% 96%);
+}
+
+/* Buttons/badges boldness */
+button, [role="button"] { font-weight: 700; }
+.zolo-theme-toggle { border-width: 1.5px; font-weight: 800; }
+:root:not(.dark) .zolo-theme-toggle { border-color: hsl(215 26% 72%); box-shadow: 0 6px 18px -8px hsl(222 40% 25% / 0.35); }
+
+/* Tables: clear header + separators */
+:root:not(.dark) table thead th { background: hsl(220 28% 90%); color: hsl(222 40% 16%); font-weight: 800; }
+:root:not(.dark) table :is(th, td) { border-color: hsl(215 26% 80%); }
+table th { font-weight: 800; }
+
+/* ==== LIGHT COHESIVE v2 (2026-12-12): neutral system, mirror dark identity ==== */
+:root:not(.dark) {
+  --background: 220 20% 96%;
+  --foreground: 240 20% 7%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 20% 7%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 20% 7%;
+  --primary: 84 85% 32%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 12% 94%;
+  --secondary-foreground: 240 16% 14%;
+  --muted: 240 12% 95%;
+  --muted-foreground: 240 8% 38%;
+  --accent: 84 70% 90%;
+  --accent-foreground: 84 75% 18%;
+  --border: 240 10% 89%;
+  --input: 240 10% 84%;
+  --ring: 84 85% 38%;
+  --sidebar-background: 0 0% 100%;
+  --sidebar-foreground: 240 20% 7%;
+  --sidebar-accent: 240 12% 95%;
+  --sidebar-accent-foreground: 240 16% 14%;
+  --sidebar-border: 240 10% 89%;
+  --shadow-soft: 0 1px 2px rgba(16,24,40,.04), 0 16px 40px -24px rgba(16,24,40,.14);
+}
+:root:not(.dark) .glass-card, :root:not(.dark) .glass-panel,
+:root:not(.dark) .three-d-card, :root:not(.dark) .glass-premium {
+  border: 1px solid hsl(240 10% 89%);
+  box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 16px 40px -24px rgba(16,24,40,.14);
+}
+:root:not(.dark) label, :root:not(.dark) .label { color: hsl(240 14% 22%); }
+:root:not(.dark) :where(input, select, textarea) {
+  background-color: #ffffff;
+  border-color: hsl(240 10% 82%);
+}
+:root:not(.dark) table thead th { background: hsl(240 12% 95%); color: hsl(240 16% 14%); font-weight: 800; }
+:root:not(.dark) table :is(th, td) { border-color: hsl(240 10% 90%); }
+:root:not(.dark) .zolo-theme-toggle {
+  border: 1px solid hsl(240 10% 87%); background: #ffffff;
+  box-shadow: 0 1px 2px rgba(16,24,40,.05);
+}
+
+/* ==== Loading spinner: proper stroke, stable buttons (both themes) ==== */
+svg.animate-spin, svg.zl-spin {
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  flex: none;
+}
+button:disabled { cursor: not-allowed; }
+button:disabled:has(> svg.animate-spin), button:disabled:has(> svg.zl-spin),
+button[aria-busy="true"]:disabled { opacity: 1 !important; }
+button:disabled svg.animate-spin, button:disabled svg.zl-spin { opacity: 1; }

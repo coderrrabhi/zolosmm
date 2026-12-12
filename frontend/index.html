@@ -3,6 +3,18 @@
 
 <head>
   <meta charset="UTF-8" />
+  <script>
+    /* ZoloSMM theme: default dark, saved choice wins, applied before first paint. */
+    (function () {
+      var t = 'dark';
+      try { var saved = localStorage.getItem('zolo-theme'); if (saved === 'light' || saved === 'dark') t = saved; } catch (e) {}
+      var root = document.documentElement;
+      root.classList.toggle('dark', t === 'dark');
+      root.classList.toggle('light', t === 'light');
+      root.style.colorScheme = t;
+    })();
+  </script>
+  <style>html { background: #0a0a0f; } html:not(.dark) { background: #f6f7fb; }</style>
 
   <title>ZoloSMM — AI Growth Atelier · Noir Edition</title>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

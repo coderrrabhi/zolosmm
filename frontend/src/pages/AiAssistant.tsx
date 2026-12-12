@@ -103,7 +103,7 @@ export default function AiAssistant() {
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-xl font-bold tracking-tight" style={{ color: "#F4F4F5" }}>
+              <h1 className="text-xl font-bold tracking-tight" style={{ color: "hsl(var(--foreground))" }}>
                 AI Growth Assistant
               </h1>
               <p className="text-xs" style={{ color: "#94A3B8" }}>
@@ -212,16 +212,16 @@ function MessageBubble({ role, content }: { role: "user" | "assistant"; content:
         className={cn(
           "w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-white text-xs font-bold"
         )}
-        style={{ background: isUser ? "#26262F" : GRADIENT }}
+        style={{ background: isUser ? "hsl(var(--secondary))" : GRADIENT, color: isUser ? "hsl(var(--foreground))" : "#0A0A0F" }}
       >
         {isUser ? "U" : <Sparkles className="w-4 h-4" />}
       </div>
       <div
         className={cn(
           "max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed",
-          isUser ? "text-white" : "bg-secondary text-foreground border border-border"
+          isUser ? "bg-primary/10 text-foreground border border-primary/25" : "bg-secondary text-foreground border border-border"
         )}
-        style={isUser ? { background: "#26262F" } : undefined}
+        
       >
         {isUser ? (
           <p className="whitespace-pre-wrap">{content}</p>

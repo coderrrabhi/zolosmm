@@ -8,6 +8,7 @@ import { PageMeta } from '@/components/seo/PageMeta';
 import { PublicReviews } from '@/components/reviews/PublicReviews';
 import { PlatformIcon } from '@/components/PlatformIcon';
 import { useAuth } from '@/hooks/useAuth';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { supabase } from '@/integrations/supabase/client';
 import './zolo-home.css';
 
@@ -326,9 +327,9 @@ function PacingSection() {
                   <stop offset="100%" stopColor={p.color} stopOpacity="0.02" className="zl-pace-stop" />
                 </linearGradient>
               </defs>
-              <rect x={padX} y={top} width={Math.max(0, xWarm - padX)} height={bottom - top} fill="rgba(255,255,255,0.025)" />
+              <rect className="zl-pace-band-shade" x={padX} y={top} width={Math.max(0, xWarm - padX)} height={bottom - top} fill="rgba(255,255,255,0.025)" />
               <rect x={xWarm} y={top} width={Math.max(0, xPeak - xWarm)} height={bottom - top} fill={p.color} opacity="0.07" className="zl-pace-band" />
-              <rect x={xPeak} y={top} width={Math.max(0, W - padX - xPeak)} height={bottom - top} fill="rgba(255,255,255,0.012)" />
+              <rect className="zl-pace-band-shade" x={xPeak} y={top} width={Math.max(0, W - padX - xPeak)} height={bottom - top} fill="rgba(255,255,255,0.012)" />
               {[0.25, 0.5, 0.75].map((f) => (
                 <line key={f} x1={padX} x2={W - padX} y1={top + f * (bottom - top)} y2={top + f * (bottom - top)} className="zl-grid" />
               ))}
@@ -337,7 +338,7 @@ function PacingSection() {
               <path d={area} fill="url(#zlPaceArea)" />
               <path d={d} fill="none" stroke={p.color} strokeWidth="3.5" strokeLinecap="round" className="zl-pace-line" style={{ filter: `drop-shadow(0 0 10px ${p.color}73)` }} />
               {xy.map(([x, y], i) => (
-                <circle key={i} cx={x} cy={y} r="5" fill="#0a0a0f" stroke={p.color} strokeWidth="3" className="zl-pace-dot" />
+                <circle key={i} cx={x} cy={y} r="5" fill="var(--zl-card-3)" stroke={p.color} strokeWidth="3" className="zl-pace-dot" />
               ))}
             </svg>
             <div className="zl-chart-axis">
@@ -531,6 +532,7 @@ const Index = () => {
             {navLinks.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
           </nav>
           <div className="zl-nav-cta">
+            <ThemeToggle />
             <Link to="/support" className="zl-live-pill">
               <span className="zl-live-dot"><img src="/icons3d/headphone.png" alt="" aria-hidden="true" className="zl-live-img" /></span>
               <span className="zl-live-text"><strong>Live chat</strong><em>Online now</em></span>
@@ -545,6 +547,7 @@ const Index = () => {
           <div className="zl-wrap zl-mobile-menu">
             {navLinks.map((l) => <a key={l.href} href={l.href} onClick={() => setMenuOpen(false)}>{l.label}</a>)}
             <Link to="/support" onClick={() => setMenuOpen(false)}>Live chat / Support</Link>
+            <ThemeToggle withLabel />
             <a href="/?mode=signup#auth" className="zl-btn zl-btn-lime" onClick={(e) => { e.preventDefault(); setMenuOpen(false); goAuth('signup'); }}>Sign up <ArrowChip /></a>
           </div>
         )}
@@ -611,8 +614,11 @@ const Index = () => {
                   value={password} onChange={(e) => setPassword(e.target.value)} />
               </label>
             )}
-            <button type="submit" className="zl-btn zl-btn-lime zl-btn-login" disabled={signingIn}>
-              {signingIn ? <Loader2 size={18} className="zl-spin" /> : <>
+            <button type="submit" className="zl-btn zl-btn-lime zl-btn-login" disabled={signingIn} aria-busy={signingIn}>
+              {signingIn ? <>
+                <Loader2 size={20} strokeWidth={2.5} className="zl-spin" aria-hidden="true" />
+                {authMode === 'signup' ? 'Creating account…' : authMode === 'forgot' ? 'Sending…' : authMode === 'reset' ? 'Saving…' : 'Signing in…'}
+              </> : <>
                 {authMode === 'signup' ? 'Create account' : authMode === 'forgot' ? 'Send reset link' : authMode === 'reset' ? 'Set new password' : 'Sign in'}
                 {' '}<ArrowChip />
               </>}

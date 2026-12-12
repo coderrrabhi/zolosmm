@@ -1,6 +1,24 @@
-/* ZoloSMM dark theme — near-black + lime, matching the landing page.
+/* ZoloSMM theme — dark near-black + lime / light paper + deep lime, matching the landing page.
    Loaded after every other stylesheet so it applies to home, member and admin pages. */
 :root {
+  --z3-bg: 240 24% 97%;
+  --z3-surface: 0 0% 100%;
+  --z3-edge: 240 14% 88%;
+  --z3-control-border: 240 12% 72%;
+  --z3-ink: 240 18% 12%;
+  --z3-sky: 199 90% 40%;
+  --z3-blue: 84 80% 30%;
+  --z3-dark-shadow: 240 20% 30%;
+  --z3-grad: linear-gradient(135deg, hsl(84 100% 55%), hsl(84 100% 42%));
+  --z3-raise: 8px 8px 22px hsl(240 20% 25% / 0.13), -8px -8px 22px hsl(0 0% 100% / 0.9);
+  --z3-raise-sm: 4px 4px 12px hsl(240 20% 25% / 0.12), -4px -4px 12px hsl(0 0% 100% / 0.9);
+  --z3-press: inset 3px 3px 8px hsl(240 20% 25% / 0.14), inset -3px -3px 8px hsl(0 0% 100% / 0.9);
+  --z3-btn: 0 12px 24px -10px hsl(84 90% 40% / 0.5), inset 0 1px 0 hsl(0 0% 100% / 0.35);
+  --z3-float-shadow: 0 30px 60px -20px hsl(240 20% 20% / 0.30);
+  --z3-sidebar-shadow: 6px 0 22px hsl(240 20% 20% / 0.12);
+  --z3-nav-shadow: 0 -6px 20px hsl(240 20% 20% / 0.14);
+}
+.dark {
   --z3-bg: 240 20% 5%;
   --z3-surface: 240 15% 10%;
   --z3-edge: 240 12% 18%;
@@ -17,9 +35,16 @@
   --background: 240 20% 5%;
   --card: 240 15% 10%;
   --border: 240 12% 18%;
+  --z3-float-shadow: 0 30px 60px -20px hsl(0 0% 0% / 0.8);
+  --z3-sidebar-shadow: 6px 0 22px hsl(0 0% 0% / 0.45);
+  --z3-nav-shadow: 0 -6px 20px hsl(0 0% 0% / 0.55);
 }
 @media (max-width: 640px) {
   :root {
+    --z3-raise: 5px 5px 14px hsl(240 20% 25% / 0.13), -5px -5px 14px hsl(0 0% 100% / 0.9);
+    --z3-raise-sm: 3px 3px 8px hsl(240 20% 25% / 0.12), -3px -3px 8px hsl(0 0% 100% / 0.9);
+  }
+  .dark {
     --z3-raise: 5px 5px 14px hsl(0 0% 0% / 0.55), -5px -5px 14px hsl(240 15% 14% / 0.45);
     --z3-raise-sm: 3px 3px 8px hsl(0 0% 0% / 0.5), -3px -3px 8px hsl(240 15% 14% / 0.4);
   }
@@ -68,7 +93,8 @@ html body .member-page :is(input, textarea, [role="combobox"]):focus {
 html body .member-page :is(input, textarea)::placeholder { color: hsl(var(--z3-ink) / .75) !important; opacity: 1; }
 
 /* Member + admin pages */
-html body .member-shell { background: hsl(var(--z3-bg)); --member-soft: 240 16% 8%; --background: 240 20% 5%; --card: 240 15% 10%; }
+html body .member-shell { background: hsl(var(--z3-bg)); }
+html.dark body .member-shell { --member-soft: 240 16% 8%; --background: 240 20% 5%; --card: 240 15% 10%; }
 html body .member-page :is(.glass-card, .glass-panel, .three-d-card, [class*="bg-card"]) {
   background-color: hsl(var(--z3-surface)) !important;
   border: 1.5px solid hsl(var(--z3-edge)) !important;
@@ -77,16 +103,16 @@ html body .member-page :is(.glass-card, .glass-panel, .three-d-card, [class*="bg
 html body .member-page > div > div:first-child:is(.glass-card, [class*="rounded-2xl"], [class*="rounded-3xl"]) { background-color: hsl(var(--z3-surface)) !important; }
 html body .member-page :is(button, a)[class*="bg-gradient"]:not([role="combobox"]),
 html body .member-page button[class*="bg-primary"]:not([role="tab"]):not([role="switch"]):not([role="combobox"]) {
-  background: var(--z3-grad) !important; box-shadow: var(--z3-btn) !important;
+  background: var(--z3-grad) !important; box-shadow: var(--z3-btn) !important; color: hsl(240 20% 5%) !important;
 }
 html body .member-page [role="tablist"] { background: hsl(var(--z3-bg)) !important; box-shadow: var(--z3-press); }
 html body .member-page [role="tab"][data-state="active"] { background: hsl(var(--z3-surface)) !important; box-shadow: var(--z3-raise-sm) !important; }
 html body .member-page table { background: transparent; }
-html body .member-sidebar { background: hsl(var(--z3-surface)) !important; box-shadow: 6px 0 22px hsl(0 0% 0% / 0.45) !important; border-right: 1.5px solid hsl(var(--z3-edge)) !important; }
-html body .member-bottom-nav { background: hsl(var(--z3-surface)) !important; box-shadow: 0 -6px 20px hsl(0 0% 0% / 0.55) !important; }
+html body .member-sidebar { background: hsl(var(--z3-surface)) !important; box-shadow: var(--z3-sidebar-shadow) !important; border-right: 1.5px solid hsl(var(--z3-edge)) !important; }
+html body .member-bottom-nav { background: hsl(var(--z3-surface)) !important; box-shadow: var(--z3-nav-shadow) !important; }
 
 /* Dialogs / popovers float */
-[role="dialog"], [data-radix-popper-content-wrapper] > * { box-shadow: 0 30px 60px -20px hsl(0 0% 0% / 0.8) !important; }
+[role="dialog"], [data-radix-popper-content-wrapper] > * { box-shadow: var(--z3-float-shadow) !important; }
 
 .z3-grad-text { background: var(--z3-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
@@ -204,4 +230,41 @@ html body :is(.member-page, [role="dialog"]) :is(input, textarea, button[role="c
   border-color: hsl(var(--primary)) !important;
   outline: 3px solid hsl(var(--primary) / .2);
   outline-offset: 2px;
+}
+
+/* ==== BOLD / CLEAR polish (2026-12-12) ==== */
+:root:not(.dark) {
+  --z3-bg: 222 32% 92%;
+  --z3-edge: 215 26% 76%;
+  --z3-control-border: 215 24% 62%;
+  --z3-ink: 222 47% 11%;
+  --z3-raise: 0 16px 38px -16px hsl(222 40% 25% / 0.34), inset 0 1px 0 #ffffff;
+  --z3-raise-sm: 0 10px 24px -12px hsl(222 40% 25% / 0.30), inset 0 1px 0 #ffffff;
+  --z3-sidebar-shadow: 8px 0 28px -14px hsl(222 40% 25% / 0.30);
+  --z3-nav-shadow: 0 -10px 32px -10px hsl(222 40% 25% / 0.38);
+}
+.z3-btn, .z3-btn-soft { font-weight: 800; }
+html:not(.dark) .z3-btn-soft { background: #ffffff; border: 1.5px solid hsl(215 24% 66%); color: hsl(222 47% 11%); }
+html:not(.dark) .input-3d { background: #ffffff; border: 1.5px solid hsl(215 24% 66%); font-weight: 700; }
+.zolo-wallet-amount { font-weight: 800; }
+
+/* ==== LIGHT COHESIVE v2 (2026-12-12): flat neutral surfaces, one shadow ==== */
+:root:not(.dark) {
+  --z3-bg: 220 20% 96%;
+  --z3-surface: 0 0% 100%;
+  --z3-edge: 240 10% 89%;
+  --z3-control-border: 240 10% 82%;
+  --z3-ink: 240 20% 7%;
+  --z3-raise: 0 1px 2px rgba(16,24,40,.04), 0 16px 40px -24px rgba(16,24,40,.14);
+  --z3-raise-sm: 0 1px 2px rgba(16,24,40,.04), 0 10px 24px -16px rgba(16,24,40,.12);
+  --z3-press: inset 0 1px 3px rgba(16,24,40,.08);
+  --z3-float-shadow: 0 24px 56px -24px rgba(16,24,40,.28);
+  --z3-sidebar-shadow: none;
+  --z3-nav-shadow: 0 -8px 28px -14px rgba(16,24,40,.22);
+}
+html:not(.dark) .z3-btn-soft { background: #ffffff; border: 1px solid hsl(240 10% 84%); color: hsl(240 20% 7%); box-shadow: 0 1px 2px rgba(16,24,40,.05); }
+html:not(.dark) .input-3d { background: #ffffff; border: 1px solid hsl(240 10% 82%); font-weight: 650; }
+html:not(.dark) body :is(.member-page, [role="dialog"]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), textarea, button[role="combobox"]):not(.zolo-wallet-amount-input) {
+  border: 1px solid hsl(240 10% 82%) !important;
+  background: #ffffff !important;
 }
